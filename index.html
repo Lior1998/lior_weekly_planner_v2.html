@@ -2,632 +2,929 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>הפלאנר השבועי של ליאור</title>
+
+    <!-- iOS / Apple Mobile Web App Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="הפלאנר של ליאור">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Dynamic App Icon & Favicon (180x180 PNG Data URL) -->
+    <link rel="apple-touch-icon" id="apple-touch-icon" sizes="180x180">
+    <link rel="icon" id="app-favicon" type="image/png">
+    <script>
+        (function generateAppIcons() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 180;
+                canvas.height = 180;
+                const ctx = canvas.getContext('2d');
+
+                // Dark slate rounded square background
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.roundRect(0, 0, 180, 180, 38);
+                ctx.fill();
+
+                // Subtle indigo/blue glow gradient
+                const grad = ctx.createLinearGradient(0, 0, 180, 180);
+                grad.addColorStop(0, '#4f46e5');
+                grad.addColorStop(1, '#0284c7');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.roundRect(12, 12, 156, 156, 28);
+                ctx.stroke();
+
+                // Calendar outline
+                ctx.fillStyle = 'rgba(79, 70, 229, 0.22)';
+                ctx.beginPath();
+                ctx.roundRect(38, 46, 104, 94, 16);
+                ctx.fill();
+
+                ctx.strokeStyle = '#e0e7ff';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.roundRect(38, 46, 104, 94, 16);
+                ctx.stroke();
+
+                // Calendar top bar & rings
+                ctx.fillStyle = '#6366f1';
+                ctx.beginPath();
+                ctx.roundRect(38, 46, 104, 28, [16, 16, 0, 0]);
+                ctx.fill();
+                ctx.strokeStyle = '#e0e7ff';
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(66, 36); ctx.lineTo(66, 54);
+                ctx.moveTo(114, 36); ctx.lineTo(114, 54);
+                ctx.stroke();
+
+                // Lightning bolt emblem inside calendar
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.moveTo(96, 80);
+                ctx.lineTo(76, 108);
+                ctx.lineTo(91, 108);
+                ctx.lineTo(84, 132);
+                ctx.lineTo(108, 100);
+                ctx.lineTo(93, 100);
+                ctx.closePath();
+                ctx.fill();
+
+                const dataUrl = canvas.toDataURL('image/png');
+                const appleIcon = document.getElementById('apple-touch-icon');
+                const favicon = document.getElementById('app-favicon');
+                if (appleIcon) appleIcon.href = dataUrl;
+                if (favicon) favicon.href = dataUrl;
+
+                // Inline PWA Manifest for Android / modern browsers
+                const manifest = {
+                    name: 'הפלאנר השבועי של ליאור',
+                    short_name: 'הפלאנר',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#0f172a',
+                    dir: 'rtl',
+                    lang: 'he',
+                    icons: [{ src: dataUrl, sizes: '180x180', type: 'image/png' }]
+                };
+                const mLink = document.createElement('link');
+                mLink.rel = 'manifest';
+                mLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+                document.head.appendChild(mLink);
+            } catch (err) {
+                console.warn('Icon generation skipped:', err);
+            }
+        })();
+    </script>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Heebo', 'Assistant', 'sans-serif'],
+                        sans: ['Heebo', 'Rubik', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif']
                     }
                 }
             }
-        }
+        };
     </script>
-    <!-- Google Fonts: Heebo & Assistant -->
+
+    <!-- Google Fonts: Heebo & Rubik -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: 'Heebo', 'Assistant', sans-serif;
-            -webkit-tap-highlight-color: transparent;
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
         }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        .dark ::-webkit-scrollbar-thumb { background: #475569; }
-        .fade-in { animation: fadeIn 0.2s ease-out; }
+        html, body {
+            font-family: 'Heebo', 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        button, a, label, input, select, textarea {
+            touch-action: manipulation;
+        }
+        .safe-header {
+            padding-top: max(0.75rem, var(--safe-top));
+            padding-left: max(0.75rem, var(--safe-left));
+            padding-right: max(0.75rem, var(--safe-right));
+        }
+        .safe-bottom-nav {
+            padding-bottom: max(0.5rem, var(--safe-bottom));
+            padding-left: max(0.5rem, var(--safe-left));
+            padding-right: max(0.5rem, var(--safe-right));
+        }
+        .safe-main {
+            padding-left: max(0.75rem, var(--safe-left));
+            padding-right: max(0.75rem, var(--safe-right));
+            padding-bottom: calc(5.5rem + var(--safe-bottom));
+        }
+        @media (min-width: 768px) {
+            .safe-main {
+                padding-bottom: calc(2rem + var(--safe-bottom));
+            }
+        }
+        .safe-lock {
+            padding-top: max(1.5rem, var(--safe-top));
+            padding-bottom: max(1.5rem, var(--safe-bottom));
+            padding-left: max(1rem, var(--safe-left));
+            padding-right: max(1rem, var(--safe-right));
+        }
+        .fade-in { animation: fadeIn 0.18s ease-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .chip-pop { transition: transform 0.12s ease; }
-        .chip-pop:active { transform: scale(0.92); }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake { animation: shake 0.36s ease-in-out; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-    <!-- Top Header & Countdown Bar -->
-    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
-            <!-- Row 1: Title & Quick Actions -->
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">הפלאנר השבועי של ליאור</h1>
-                        <p id="headerSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">סמסטר א׳ • שבוע 1 (27/12/2026 – 02/01/2027)</p>
-                    </div>
-                </div>
+    <!-- ===================================================== -->
+    <!-- PASSCODE LOCK SCREEN (Shown before app content)       -->
+    <!-- ===================================================== -->
+    <div id="lockScreen" class="fixed inset-0 z-50 bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950 text-white flex flex-col items-center justify-center safe-lock select-none">
+        <div class="w-full max-w-xs flex flex-col items-center text-center">
+            <!-- Emblem -->
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 shadow-lg shadow-indigo-500/30 flex items-center justify-center mb-4 border border-white/15">
+                <svg class="w-9 h-9 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+            </div>
+            <h1 class="text-xl font-extrabold tracking-tight">הפלאנר השבועי של ליאור</h1>
+            <p class="text-xs text-slate-300 mt-1">הזן קוד כניסה בן 4 ספרות</p>
 
-                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                    <button onclick="openEventModal()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl shadow-sm transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                        <span>אירוע / משימה חדשה</span>
-                    </button>
-                    <label title="ייבוא קובץ .ics מהידיעון" class="cursor-pointer flex items-center gap-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                        <span class="hidden sm:inline">ייבוא ICS</span>
-                        <input type="file" accept=".ics" onchange="importICSFile(event)" class="hidden">
-                    </label>
-                    <button onclick="openDataModal()" title="גיבוי / שחזור / איפוס" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-                    </button>
-                    <button onclick="toggleTheme()" title="מצב בהיר / כהה" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
-                        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                        <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                    </button>
-                </div>
+            <!-- PIN Dots -->
+            <div id="pinDotsContainer" class="flex items-center justify-center gap-4 my-6">
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-indigo-300/60 transition-all duration-150"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-indigo-300/60 transition-all duration-150"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-indigo-300/60 transition-all duration-150"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-indigo-300/60 transition-all duration-150"></span>
             </div>
 
-            <!-- Row 2: Stats & Closest Deadline Banner -->
-            <div class="mt-2.5 grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
-                <!-- Closest Deadline Alert -->
-                <div id="deadlineBanner" class="lg:col-span-6 flex items-center gap-2 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-200 px-3 py-1.5 rounded-xl text-xs font-semibold">
-                    <span class="shrink-0">🔥</span>
-                    <span class="truncate">דדליין קרוב: מסמך ייזום — פרויקט גמר (31/12/2026 ב-21:55)</span>
-                    <span id="deadlineCountdown" class="mr-auto shrink-0 bg-rose-600 text-white px-2 py-0.5 rounded-full text-[11px] font-bold"></span>
-                </div>
+            <!-- Lock Error / Cooldown Message -->
+            <div id="lockMessage" class="h-5 text-xs font-semibold text-rose-400 mb-2"></div>
 
-                <!-- Compact Stats -->
-                <div class="lg:col-span-6 grid grid-cols-3 gap-2 text-xs">
-                    <div class="bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
-                        <span class="text-slate-500 dark:text-slate-400 truncate">הגשות פתוחות</span>
-                        <span id="statOpenSubmissions" class="font-extrabold text-rose-600 dark:text-rose-400">0</span>
-                    </div>
-                    <div class="bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
-                        <span class="text-slate-500 dark:text-slate-400 truncate">שיעורים להשלמה</span>
-                        <span id="statCatchupProgress" class="font-extrabold text-emerald-600 dark:text-emerald-400">0/30</span>
-                    </div>
-                    <div class="bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
-                        <span class="text-slate-500 dark:text-slate-400 truncate">התקדמות השבוע</span>
-                        <span id="statWeekProgress" class="font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
-                    </div>
-                </div>
+            <!-- 3x4 Numeric Keypad -->
+            <div class="grid grid-cols-3 gap-3.5 w-full max-w-[260px]" dir="ltr">
+                <button type="button" onclick="pinPress('1')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">1</button>
+                <button type="button" onclick="pinPress('2')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">2</button>
+                <button type="button" onclick="pinPress('3')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">3</button>
+                <button type="button" onclick="pinPress('4')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">4</button>
+                <button type="button" onclick="pinPress('5')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">5</button>
+                <button type="button" onclick="pinPress('6')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">6</button>
+                <button type="button" onclick="pinPress('7')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">7</button>
+                <button type="button" onclick="pinPress('8')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">8</button>
+                <button type="button" onclick="pinPress('9')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">9</button>
+                <button type="button" onclick="pinClear()" class="pin-key h-16 w-16 mx-auto rounded-full bg-transparent hover:bg-white/10 active:bg-white/20 text-xs font-bold text-slate-300 transition flex items-center justify-center">נקה</button>
+                <button type="button" onclick="pinPress('0')" class="pin-key h-16 w-16 mx-auto rounded-full bg-white/10 hover:bg-white/20 active:bg-indigo-500/50 text-2xl font-bold transition flex items-center justify-center border border-white/10">0</button>
+                <button type="button" onclick="pinBackspace()" class="pin-key h-16 w-16 mx-auto rounded-full bg-transparent hover:bg-white/10 active:bg-white/20 text-lg font-bold text-slate-300 transition flex items-center justify-center" aria-label="מחיקה">⌫</button>
             </div>
 
-            <!-- Row 3: 5 Navigation Tabs -->
-            <nav class="mt-2.5 flex gap-1.5 overflow-x-auto pb-1">
-                <button onclick="switchTab('schedule')" id="tab-schedule" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">📅 תוכנית שבועית ולו״ז</button>
-                <button onclick="switchTab('catchup')" id="tab-catchup" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">🎯 השלמות ועבודות להגשה</button>
-                <button onclick="switchTab('tasks')" id="tab-tasks" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">🗂️ בנק משימות</button>
-                <button onclick="switchTab('prep')" id="tab-prep" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">🌙 הכנה ליום של אחרי</button>
-                <button onclick="switchTab('exams')" id="tab-exams" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">🎓 מבחנים וסמסטר ב׳</button>
-            </nav>
+            <!-- Remember device toggle -->
+            <label class="mt-6 flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input type="checkbox" id="rememberDeviceCheck" class="w-4 h-4 rounded accent-indigo-500">
+                <span>זכור אותי במכשיר זה</span>
+            </label>
+
+            <p class="mt-3 text-[11px] text-slate-400 leading-relaxed">
+                ברירת מחדל ראשונית ניתנת לשינוי בהגדרות האפליקציה או בקובץ הקוד
+            </p>
         </div>
-    </header>
+    </div>
 
-    <!-- Main App Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
+    <!-- ===================================================== -->
+    <!-- MAIN APP SHELL (Hidden until PIN is unlocked)         -->
+    <!-- ===================================================== -->
+    <div id="appShell" class="hidden flex-1 flex-col min-h-screen">
 
-        <!-- TAB 1: WEEKLY SCHEDULE -->
-        <section id="view-schedule" class="fade-in space-y-3">
-            <!-- Controls Bar: Week Selector + View Mode + Category Filter -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 w-full lg:w-auto" id="weekSelector"></div>
-
-                <div class="flex items-center gap-2 flex-wrap">
-                    <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
-                        <button onclick="setScheduleView('list')" id="viewModeList" class="px-2.5 py-1 rounded-lg transition bg-white dark:bg-slate-700 shadow-sm">רשימת ימים</button>
-                        <button onclick="setScheduleView('grid')" id="viewModeGrid" class="px-2.5 py-1 rounded-lg transition text-slate-500 dark:text-slate-400">טבלת שבוע (7)</button>
-                    </div>
-                    <select id="scheduleCategoryFilter" onchange="renderSchedule()" class="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="all">כל הקטגוריות</option>
-                        <option value="work">💼 עבודה (06:30–15:30)</option>
-                        <option value="live">🟣 שיעורים חיים (ידיעון)</option>
-                        <option value="catchup">🟢 השלמות והקלטות</option>
-                        <option value="deadline">🔴 דדליינים והגשות</option>
-                        <option value="home">🏠 מטלות הבית</option>
-                        <option value="olaf">🐾 טיול בוקר אולף</option>
-                        <option value="personal">✨ אישי / אחר</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Schedule Output Container -->
-            <div id="scheduleContainer"></div>
-        </section>
-
-        <!-- TAB 2: CATCH-UP TRACKER & SUBMISSIONS -->
-        <section id="view-catchup" class="hidden fade-in space-y-5">
-            <!-- Section A: Submissions -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h2 class="text-lg font-extrabold">עבודות והגשות (סמסטר א׳ + פרויקט גמר)</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">מעקב דדליינים מדויק משילוב קובץ הידיעון והדף הכתוב ביד.</p>
-                    </div>
-                    <button onclick="openSubmissionModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">+ הוסף הגשה</button>
-                </div>
-                <div id="submissionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-
-                <!-- Collapsible Past Due / Completed Section -->
-                <details class="mt-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
-                    <summary class="cursor-pointer text-xs font-bold text-slate-700 dark:text-slate-300 select-none">⚠️ לבדיקה — מועד עבר בידיעון (2) + הושלמו/אושר (2)</summary>
-                    <div class="mt-3 space-y-2 text-xs">
-                        <div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex flex-wrap justify-between gap-2">
-                            <span><strong>מבוא למדע הנתונים — תרגיל בית 1 (EDA)</strong> | מר צביאל סגל</span>
-                            <span class="text-amber-700 dark:text-amber-300 font-semibold">עבר: 18/12/2026 07:00 — לבדוק אם הוגש / ניתן באיחור</span>
+        <!-- Sticky Dark Slate Header (extends behind notch/Dynamic Island) -->
+        <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md safe-header">
+            <div class="max-w-7xl mx-auto pb-2.5">
+                <!-- Row 1: Brand & Header Controls -->
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center shrink-0 shadow">
+                            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
                         </div>
-                        <div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex flex-wrap justify-between gap-2">
-                            <span><strong>פיתוח אפליקציה — HW1</strong> | פרופ׳ איגור קנובסקי</span>
-                            <span class="text-amber-700 dark:text-amber-300 font-semibold">עבר: 18/12/2026 07:00 — לוודא שההגשה נקלטה</span>
-                        </div>
-                        <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-300">
-                            ✓ הושלמו/אושר: <strong>הגשת נושא פרויקט גמר</strong> (מאושר) • <strong>Classwork 3 אנגלית מתקדמים ב׳</strong> (ציון: 100)
+                        <div class="min-w-0">
+                            <h1 class="text-base sm:text-lg font-extrabold leading-tight truncate">הפלאנר השבועי של ליאור</h1>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+                                <span id="headerWeekLabel" class="truncate">שבוע 1 • 27/12/2026 – 02/01/2027</span>
+                                <span id="savedIndicator" class="hidden sm:inline-flex items-center gap-1 text-emerald-400 font-semibold shrink-0">נשמר מקומית ✓</span>
+                            </div>
                         </div>
                     </div>
-                </details>
-            </div>
 
-            <!-- Section B: Recorded Lessons Catch-Up -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h2 class="text-lg font-extrabold">מעקב שיעורים להשלמה (לחיצה על מספר מסמנת ✓)</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">רשימת הקורסים והשיעורים מהדף הכתוב — ניתן לסמן, להוסיף שיעור או לשבץ את השיעור הבא ללו״ז.</p>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openEventModal()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs font-bold px-2.5 sm:px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1">
+                            <span>+</span>
+                            <span class="hidden sm:inline">אירוע חדש</span>
+                        </button>
+                        <button onclick="openSettingsModal()" title="גיבוי והגדרות" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-700 transition">
+                            ⚙️ <span class="hidden sm:inline">גיבוי והגדרות</span>
+                        </button>
+                        <button onclick="lockApp()" title="נעילת אפליקציה" class="bg-slate-800 hover:bg-rose-900/60 text-slate-100 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-700 transition">
+                            🔒 <span class="hidden sm:inline">נעילה</span>
+                        </button>
                     </div>
-                    <button onclick="openCourseModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">+ הוסף קורס להשלמה</button>
                 </div>
-                <div id="coursesCatchupGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-            </div>
-        </section>
 
-        <!-- TAB 3: TASK BANK -->
-        <section id="view-tasks" class="hidden fade-in space-y-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div>
-                        <h2 class="text-lg font-extrabold">בנק משימות (בית / עבודה / לימודים / אישי)</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">משימות שוטפות לשיבוץ מהיר בתוך החלונות הפנויים בלו״ז השבועי.</p>
+                <!-- Mobile Saved Indicator -->
+                <div class="mt-1 sm:hidden flex items-center justify-between text-[10px] text-slate-400">
+                    <span id="savedIndicatorMobile" class="text-emerald-400 font-semibold">נשמר מקומית ✓</span>
+                    <span id="mobileWeekPct" class="text-indigo-300 font-semibold">0% הושלמו</span>
+                </div>
+
+                <!-- Desktop Top Tabs -->
+                <nav class="hidden md:flex items-center gap-1.5 mt-3">
+                    <button onclick="switchTab('schedule')" id="dtab-schedule" class="dtab-btn px-4 py-2 rounded-xl text-sm font-bold transition">📅 לו״ז שבועי</button>
+                    <button onclick="switchTab('catchup')" id="dtab-catchup" class="dtab-btn px-4 py-2 rounded-xl text-sm font-bold transition">🎯 השלמות והגשות</button>
+                    <button onclick="switchTab('tasks')" id="dtab-tasks" class="dtab-btn px-4 py-2 rounded-xl text-sm font-bold transition">🗂️ משימות שוטפות</button>
+                    <button onclick="switchTab('prep')" id="dtab-prep" class="dtab-btn px-4 py-2 rounded-xl text-sm font-bold transition">🌙 הכנה למחר</button>
+                    <button onclick="switchTab('exams')" id="dtab-exams" class="dtab-btn px-4 py-2 rounded-xl text-sm font-bold transition">🎓 מבחנים ומרתונים</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 max-w-7xl w-full mx-auto pt-3 safe-main space-y-4">
+
+            <!-- TAB 1: WEEKLY SCHEDULE -->
+            <section id="view-schedule" class="fade-in space-y-3">
+                <!-- Controls Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <!-- Week Switcher -->
+                        <div id="weekSelector" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 w-full lg:w-auto"></div>
+
+                        <!-- View Mode Toggle -->
+                        <div class="flex items-center gap-2">
+                            <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+                                <button onclick="setScheduleView('list')" id="viewModeList" class="px-3 py-1 rounded-lg bg-white shadow-sm text-slate-900">רשימה יומית</button>
+                                <button onclick="setScheduleView('grid')" id="viewModeGrid" class="px-3 py-1 rounded-lg text-slate-500">טבלה שבועית</button>
+                            </div>
+                        </div>
                     </div>
-                    <button onclick="openTaskBankModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">+ משימה חדשה</button>
+
+                    <!-- Category Filter Chips & Week Progress -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                        <div id="filterChips" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+                        <div class="flex items-center gap-2 min-w-[160px] flex-1 sm:flex-none justify-end">
+                            <span id="weekProgressLabel" class="text-[11px] font-bold text-slate-600 shrink-0">התקדמות השבוע: 0%</span>
+                            <div class="w-24 sm:w-28 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="weekProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="flex flex-wrap gap-2 mb-4">
-                    <input id="taskBankSearch" type="text" oninput="renderTaskBank()" placeholder="חיפוש משימה..." class="flex-1 min-w-[180px] text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <select id="taskBankFilter" onchange="renderTaskBank()" class="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                        <option value="all">כל הקטגוריות</option>
-                        <option value="home">🏠 בית</option>
-                        <option value="work">💼 עבודה</option>
-                        <option value="catchup">🎓 לימודים</option>
-                        <option value="personal">✨ אישי</option>
-                    </select>
-                </div>
+                <!-- Schedule Content -->
+                <div id="scheduleContainer"></div>
+            </section>
 
-                <div id="taskBankList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-            </div>
-        </section>
-
-        <!-- TAB 4: EVENING PREP FOR TOMORROW -->
-        <section id="view-prep" class="hidden fade-in space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-                <div>
-                    <h2 class="text-lg font-extrabold">הכנה ליום של אחרי (Evening Prep Routine)</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">בחר תאריך לקבלת תמונת מצב אוטומטית מהלו״ז וצ׳קליסט סגירת ערב שנשמר לכל יום בנפרד.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">מכין את עצמי לקראת:</label>
-                    <input type="date" id="prepDateInput" onchange="renderPrep()" class="text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Tomorrow Auto Snapshot & Focus Inputs -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div id="prepSnapshotCard" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3"></div>
-
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+            <!-- TAB 2: CATCH-UP & SUBMISSIONS -->
+            <section id="view-catchup" class="hidden fade-in space-y-4">
+                <!-- Assignments -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">🎯 משימת חובה #1 למחר</label>
-                            <input type="text" id="prepMustDo" oninput="savePrepNotes()" placeholder="מה הדבר האחד שחייב לקרות מחר?" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <h2 class="text-base sm:text-lg font-extrabold">עבודות והגשות</h2>
+                            <p class="text-xs text-slate-500">כולל ספירה לאחור ומעקב סטטוס מהדף הכתוב ומהידיעון.</p>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">📝 מה נשאר פתוח / לא לשכוח</label>
-                            <textarea id="prepOpenNotes" oninput="savePrepNotes()" rows="3" placeholder="תזכורות לבוקר, ציוד מיוחד, מיילים..." class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
-                        </div>
+                        <button onclick="openSubmissionModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl">+ הגשה חדשה</button>
                     </div>
+                    <div id="submissionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
 
-                <!-- Editable Evening Checklist -->
-                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col">
+                <!-- Lectures Catch-up -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold">מעקב השלמת שיעורים (לחיצה מסמנת ✓)</h2>
+                            <p class="text-xs text-slate-500">לחץ על מספר השיעור כדי לסמן שהושלם, או שבץ אותו בלו״ז בקליק אחד.</p>
+                        </div>
+                    </div>
+                    <div id="coursesCatchupGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 3: HOME & ERRANDS TASK BANK -->
+            <section id="view-tasks" class="hidden fade-in space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <h3 class="text-base font-extrabold">🌙 צ׳קליסט הכנה לערב</h3>
-                        <button onclick="resetPrepChecksForDate()" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">אפס סימונים ליום זה</button>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold">משימות שוטפות ובנק משימות</h2>
+                            <p class="text-xs text-slate-500">בית, עבודה, סידורים ולימודים — שבץ כל משימה ליום ושבוע בלחיצה אחת.</p>
+                        </div>
+                        <button onclick="openTaskBankModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-2 rounded-xl">+ משימה חדשה</button>
                     </div>
-                    <div id="prepChecklistContainer" class="space-y-2 flex-1"></div>
-                    <div class="mt-4 flex gap-2">
-                        <input type="text" id="newPrepItemText" placeholder="הוסף סעיף חדש לצ׳קליסט..." class="flex-1 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <button onclick="addPrepItem()" class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl hover:opacity-90 transition">הוסף</button>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- TAB 5: EXAMS, MARATHONS & SEMESTER B -->
-        <section id="view-exams" class="hidden fade-in space-y-4">
-            <!-- Conflict Alert Banner -->
-            <div class="bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-300 dark:border-rose-700 rounded-2xl p-4 flex items-start gap-3">
-                <span class="text-2xl shrink-0">🚨</span>
-                <div>
-                    <h3 class="text-sm sm:text-base font-extrabold text-rose-800 dark:text-rose-200">התראת התנגשות ב-01/02/2027!</h3>
-                    <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300 mt-0.5">
-                        <strong>מרתון ניהול פרויקט תוכנה (16:00–17:30)</strong> מתנגש עם <strong>הבחינה באנגלית מתקדמים ב׳ (16:00–18:15)</strong>! כדאי להסתמך על ההקלטה של המרתון.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Exams Timeline -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h2 class="text-lg font-extrabold">מרתונים ומבחנים — מועד א׳ (פברואר 2027)</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">מעודכן ישירות מתוך קובץ הידיעון `yedionICSFile_96869.ics`.</p>
-                    </div>
-                    <button onclick="openExamModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">+ הוסף מועד / סימולציה</button>
-                </div>
-                <div id="examsList" class="space-y-2.5"></div>
-            </div>
-
-            <!-- Semester B Collapsible Overview -->
-            <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-                <summary class="cursor-pointer text-base font-extrabold text-slate-900 dark:text-white select-none flex items-center justify-between">
-                    <span>📚 סמסטר ב׳ (28/02/2027 – 18/06/2027) • 6 קורסים, דדליין וחגים</span>
-                    <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">לחץ להרחבה</span>
-                </summary>
-                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-sm text-indigo-700 dark:text-indigo-300">קורסים ומערכת שעות (החל מ-28/02/2027):</h4>
-                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>ראשון 17:00–19:20</strong> • טרנספורמציה דיגיטלית ואימוץ בינה מלאכותית (גב׳ לוי-מימון יעל) — כיתה 352 בניין B</div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>ראשון 19:40–22:00</strong> • אבטחת מידע וסייבר MBA (בן-שטרית יואב) — כיתה 352 בניין B</div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>שלישי 17:00–19:20</strong> • כלכלה חכמה: משחקי הכסף (ד״ר אקסלרד גלעד) — כיתה 365 בניין C</div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>שלישי 19:40–22:00</strong> • אסטרטגיה עסקית (ד״ר לוי אילן) — כיתה 365 בניין C</div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>שישי 08:15–10:35</strong> • יישומי AI בעסקים MBA (חלפון עידן) — זום מרחוק בלבד</div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>שישי 10:55–13:15</strong> • פיתוח יישומי אינטרנט (פרופ׳ איגור קנובסקי) — זום מרחוק בלבד</div>
-                    </div>
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-sm text-rose-700 dark:text-rose-300">דדליינים וחגים עיקריים:</h4>
-                        <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60"><strong>31/03/2027 21:55</strong> • הגשת מסמך אפיון — פרויקט גמר (פרופ׳ מיכה חנני)</div>
-                        <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60"><strong>23/03/2027</strong> • חופשת פורים (אין לימודים)</div>
-                        <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60"><strong>21/04 – 28/04/2027</strong> • פסח וחוה״מ (אין לימודים)</div>
-                        <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60"><strong>12/05/2027</strong> • יום העצמאות (אין לימודים)</div>
-                        <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60"><strong>10/06 – 11/06/2027</strong> • שבועות (אין לימודים)</div>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-    </main>
-
-    <!-- MODAL: Add / Edit Schedule Event -->
-    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden fade-in">
-            <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <h3 id="eventModalTitle" class="text-base font-bold">אירוע / משימה חדשה</h3>
-                <button onclick="closeModal('eventModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
-            </div>
-            <form onsubmit="saveEventForm(event)" class="p-5 space-y-3.5">
-                <input type="hidden" id="evId">
-                <div>
-                    <label class="block text-xs font-semibold mb-1">כותרת *</label>
-                    <input type="text" id="evTitle" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold mb-1">תאריך *</label>
-                        <input type="date" id="evDate" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1">קטגוריה</label>
-                        <select id="evCategory" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                            <option value="work">💼 עבודה</option>
-                            <option value="live">🟣 שיעור חי (ידיעון)</option>
-                            <option value="catchup">🟢 השלמות והקלטות</option>
-                            <option value="deadline">🔴 דדליין / הגשה</option>
-                            <option value="home">🏠 מטלות הבית</option>
-                            <option value="olaf">🐾 טיול בוקר אולף</option>
-                            <option value="personal">✨ אישי / אחר</option>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <input id="tbSearch" oninput="renderTaskBank()" type="text" placeholder="חיפוש משימה..." class="flex-1 min-w-[160px] text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <select id="tbFilterCat" onchange="renderTaskBank()" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                            <option value="all">כל הקטגוריות</option>
+                            <option value="home">🏠 בית</option>
+                            <option value="work">⚡ עבודה</option>
+                            <option value="errands">🛒 סידורים</option>
+                            <option value="catchup">🎓 לימודים</option>
                         </select>
                     </div>
+
+                    <div id="taskBankList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+            </section>
+
+            <!-- TAB 4: EVENING PREP FOR TOMORROW -->
+            <section id="view-prep" class="hidden fade-in space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <label class="block text-xs font-semibold mb-1">התחלה</label>
-                        <input type="time" id="evStart" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <h2 class="text-base sm:text-lg font-extrabold">הכנה ליום של אחרי</h2>
+                        <p class="text-xs text-slate-500">תמונת מצב אוטומטית של מחר, התראות כיתה פרונטלית ודדליינים.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-semibold text-slate-500">תצוגה ליום:</label>
+                        <input type="date" id="prepDateInput" onchange="renderPrep()" class="text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="prepSnapshotCard" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5"></div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <label class="block text-xs font-extrabold mb-1.5">📝 הערה חופשית למחר (נשמרת אוטומטית)</label>
+                            <textarea id="prepNoteInput" oninput="savePrepNote()" rows="4" placeholder="תזכורות מיוחדות, ציוד חריג לרכב העבודה, מה חשוב להספיק בערב..." class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h3 class="text-base font-extrabold">🌙 צ׳קליסט הכנה לערב</h3>
+                            <button onclick="resetPrepChecklist()" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition">אפס צ׳קליסט למחר</button>
+                        </div>
+                        <div id="prepChecklistContainer" class="space-y-2 flex-1"></div>
+                        <div class="mt-3 flex gap-2">
+                            <input id="newPrepItemInput" type="text" placeholder="הוסף סעיף לצ׳קליסט..." class="flex-1 text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button onclick="addPrepChecklistItem()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-slate-800">הוסף</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: EXAMS & MARATHONS -->
+            <section id="view-exams" class="hidden fade-in space-y-4">
+                <!-- Conflict Banner -->
+                <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-2xl shrink-0">🚨</span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-rose-900">התנגשות! 01/02/2027 בשעה 16:00</h3>
+                        <p class="text-xs sm:text-sm text-rose-800 mt-0.5">
+                            מרתון ניהול פרויקט תוכנה (16:00–17:30, זום) חופף למועד 1 בחינה באנגלית מתקדמים ב' (16:00–18:15, פרונטלית בבניין A).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <h2 class="text-base sm:text-lg font-extrabold mb-1">ציר זמן: מבחנים, מרתונים והגשות מרכזיות</h2>
+                    <p class="text-xs text-slate-500 mb-3">מעודכן לפי קובץ הידיעון של המרכז האקדמי פרס.</p>
+                    <div id="examsList" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 safe-bottom-nav flex items-center justify-around pt-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+            <button onclick="switchTab('schedule')" id="mtab-schedule" class="mtab-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold">
+                <span class="text-lg leading-none mb-0.5">📅</span><span>לו״ז</span>
+            </button>
+            <button onclick="switchTab('catchup')" id="mtab-catchup" class="mtab-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold">
+                <span class="text-lg leading-none mb-0.5">🎯</span><span>השלמות</span>
+            </button>
+            <button onclick="switchTab('tasks')" id="mtab-tasks" class="mtab-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold">
+                <span class="text-lg leading-none mb-0.5">🗂️</span><span>משימות</span>
+            </button>
+            <button onclick="switchTab('prep')" id="mtab-prep" class="mtab-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold">
+                <span class="text-lg leading-none mb-0.5">🌙</span><span>למחר</span>
+            </button>
+            <button onclick="switchTab('exams')" id="mtab-exams" class="mtab-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold">
+                <span class="text-lg leading-none mb-0.5">🎓</span><span>מבחנים</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODALS                                                -->
+    <!-- ===================================================== -->
+
+    <!-- Event Add / Edit Modal -->
+    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="eventModalTitle" class="font-extrabold text-base">אירוע חדש</h3>
+                <button onclick="closeModal('eventModal')" class="p-1.5 text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <form onsubmit="saveEventForm(event)" class="p-5 space-y-3">
+                <input type="hidden" id="evId">
+                <input id="evTitle" type="text" required placeholder="כותרת האירוע *" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <input id="evDate" type="date" required class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <select id="evCategory" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                        <option value="work">💼 עבודה</option>
+                        <option value="study">🟣 לימודים</option>
+                        <option value="catchup">🟠 השלמות</option>
+                        <option value="deadline">🔴 הגשות</option>
+                        <option value="home">🏠 בית ואולף</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="text-[11px] font-semibold text-slate-500">התחלה</label>
+                        <input id="evStart" type="time" required class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">סיום</label>
-                        <input type="time" id="evEnd" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="text-[11px] font-semibold text-slate-500">סיום</label>
+                        <input id="evEnd" type="time" required class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">מיקום / זום</label>
-                    <input type="text" id="evLocation" placeholder="זום / בניין / בבית..." class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">הערות</label>
-                    <textarea id="evNotes" rows="2" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 resize-none"></textarea>
-                </div>
-                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-                    <input type="checkbox" id="evDone" class="w-4 h-4 accent-indigo-600">
+                <input id="evLocation" type="text" placeholder="מיקום / כיתה / זום" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                <textarea id="evNotes" rows="2" placeholder="הערות..." class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 resize-none"></textarea>
+                <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                    <input id="evDone" type="checkbox" class="w-4 h-4 accent-indigo-600">
                     <span>סמן כבוצע</span>
                 </label>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('eventModal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">ביטול</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white">שמור</button>
+                    <button type="button" onclick="closeModal('eventModal')" class="px-4 py-2 text-xs font-bold text-slate-500">ביטול</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl">שמור ללו״ז</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: Submission -->
+    <!-- Submission Modal -->
     <div id="submissionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 fade-in">
-            <div class="flex justify-between items-center"><h3 class="font-bold text-base">הוספת / עריכת הגשה</h3><button onclick="closeModal('submissionModal')">✕</button></div>
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-3 fade-in">
+            <div class="flex justify-between items-center"><h3 class="font-extrabold">הוספת הגשה</h3><button onclick="closeModal('submissionModal')">✕</button></div>
             <form onsubmit="saveSubmissionForm(event)" class="space-y-3">
-                <input type="hidden" id="subId">
-                <input type="text" id="subTitle" required placeholder="שם העבודה / ההגשה" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                <input type="text" id="subLecturer" placeholder="מרצה / קורס" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                <input id="subTitle" required placeholder="שם העבודה / ההגשה" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                <input id="subCourse" placeholder="קורס / מרצה" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="date" id="subDate" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    <input type="time" id="subTime" value="23:55" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <input id="subDate" type="date" required class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <input id="subTime" type="time" value="23:55" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                 </div>
-                <select id="subPriority" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    <option value="P0">קריטית (P0)</option>
-                    <option value="P1">גבוהה (P1)</option>
-                    <option value="P2">בינונית-גבוהה (P2)</option>
-                    <option value="FUTURE">עתידית</option>
-                </select>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeModal('submissionModal')" class="px-3 py-2 text-xs font-semibold">ביטול</button>
+                <input id="subNote" placeholder="הערה (אופציונלי)" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('submissionModal')" class="px-3 py-2 text-xs font-bold text-slate-500">ביטול</button>
                     <button type="submit" class="px-4 py-2 text-xs font-bold bg-rose-600 text-white rounded-xl">שמור</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: Course Catchup -->
-    <div id="courseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 fade-in">
-            <div class="flex justify-between items-center"><h3 class="font-bold text-base">הוספת / עריכת קורס להשלמה</h3><button onclick="closeModal('courseModal')">✕</button></div>
-            <form onsubmit="saveCourseForm(event)" class="space-y-3">
-                <input type="hidden" id="crsId">
-                <input type="text" id="crsName" required placeholder="שם הקורס" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                <input type="text" id="crsLecturer" placeholder="מרצה" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                <div>
-                    <label class="block text-xs font-semibold mb-1">מספרי שיעורים מופרדים בפסיק (לדוגמה: 1,2,3,4)</label>
-                    <input type="text" id="crsLessons" required placeholder="4,5,6,7,8" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <input type="text" id="crsNote" placeholder="הערת בדיקה / הערה עדינה (אופציונלי)" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeModal('courseModal')" class="px-3 py-2 text-xs font-semibold">ביטול</button>
-                    <button type="submit" class="px-4 py-2 text-xs font-bold bg-emerald-600 text-white rounded-xl">שמור</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL: Task Bank -->
+    <!-- Task Bank Modal -->
     <div id="taskBankModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 fade-in">
-            <div class="flex justify-between items-center"><h3 class="font-bold text-base">משימה בבנק המשימות</h3><button onclick="closeModal('taskBankModal')">✕</button></div>
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-3 fade-in">
+            <div class="flex justify-between items-center"><h3 class="font-extrabold">משימה שוטפת חדשה</h3><button onclick="closeModal('taskBankModal')">✕</button></div>
             <form onsubmit="saveTaskBankForm(event)" class="space-y-3">
-                <input type="hidden" id="tbId">
-                <input type="text" id="tbTitle" required placeholder="תיאור המשימה" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                <select id="tbCategory" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    <option value="home">🏠 בית</option>
-                    <option value="work">💼 עבודה</option>
-                    <option value="catchup">🎓 לימודים</option>
-                    <option value="personal">✨ אישי</option>
-                </select>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeModal('taskBankModal')" class="px-3 py-2 text-xs font-semibold">ביטול</button>
+                <input id="tbTitle" required placeholder="תיאור המשימה" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="tbCat" class="text-sm bg-slate-50 border border-slate-200 rounded-xl px-2 py-2">
+                        <option value="home">🏠 בית</option>
+                        <option value="work">⚡ עבודה</option>
+                        <option value="errands">🛒 סידורים</option>
+                        <option value="catchup">🎓 לימודים</option>
+                    </select>
+                    <select id="tbPrio" class="text-sm bg-slate-50 border border-slate-200 rounded-xl px-2 py-2">
+                        <option value="high">🔴 גבוהה</option>
+                        <option value="medium" selected>🟡 בינונית</option>
+                        <option value="low">🟢 נמוכה</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('taskBankModal')" class="px-3 py-2 text-xs font-bold text-slate-500">ביטול</button>
                     <button type="submit" class="px-4 py-2 text-xs font-bold bg-indigo-600 text-white rounded-xl">שמור</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: Exam / Marathon -->
-    <div id="examModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 fade-in">
-            <div class="flex justify-between items-center"><h3 class="font-bold text-base">מועד מבחן / מרתון</h3><button onclick="closeModal('examModal')">✕</button></div>
-            <form onsubmit="saveExamForm(event)" class="space-y-3">
-                <input type="hidden" id="exId">
-                <input type="text" id="exTitle" required placeholder="כותרת (למשל: סימולציית מבחן יזמות)" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                <select id="exType" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    <option value="exam">📝 מבחן</option>
-                    <option value="marathon">🏃 מרתון</option>
-                    <option value="group">👥 עבודה קבוצתית</option>
-                </select>
+    <!-- Settings, Security & Backup Modal -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4 fade-in">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+                <h3 class="font-extrabold text-base">⚙️ גיבוי, הגדרות וקוד כניסה</h3>
+                <button onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
+            </div>
+
+            <!-- Change PIN Form -->
+            <form onsubmit="handleChangePin(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                <h4 class="text-xs font-extrabold text-slate-800">שינוי קוד כניסה (4 ספרות) במכשיר זה</h4>
                 <div class="grid grid-cols-3 gap-2">
-                    <input type="date" id="exDate" required class="col-span-3 sm:col-span-1 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-2">
-                    <input type="time" id="exStart" required class="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-2">
-                    <input type="time" id="exEnd" required class="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-2">
+                    <input id="pinOld" type="password" inputmode="numeric" maxlength="4" required placeholder="קוד נוכחי" class="text-center text-sm bg-white border border-slate-200 rounded-lg px-2 py-2">
+                    <input id="pinNew" type="password" inputmode="numeric" maxlength="4" required placeholder="קוד חדש" class="text-center text-sm bg-white border border-slate-200 rounded-lg px-2 py-2">
+                    <input id="pinConfirm" type="password" inputmode="numeric" maxlength="4" required placeholder="אימות" class="text-center text-sm bg-white border border-slate-200 rounded-lg px-2 py-2">
                 </div>
-                <input type="text" id="exLocation" placeholder="מרצה / מיקום / זום" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeModal('examModal')" class="px-3 py-2 text-xs font-semibold">ביטול</button>
-                    <button type="submit" class="px-4 py-2 text-xs font-bold bg-indigo-600 text-white rounded-xl">שמור</button>
+                <div class="flex items-center justify-between gap-2">
+                    <span id="pinChangeMsg" class="text-[11px] font-semibold"></span>
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">עדכן קוד</button>
                 </div>
+                <p class="text-[10px] text-slate-500 leading-relaxed">
+                    שינוי הקוד נשמר במכשיר זה בלבד. כדי לשנות את קוד ברירת המחדל לכל המכשירים, ערוך את המשתנה <code>DEFAULT_PIN</code> בראש קובץ ה-<code>index.html</code> לפני ההעלאה ל-GitHub.
+                </p>
             </form>
-        </div>
-    </div>
 
-    <!-- MODAL: Data Backup / Import / Reset -->
-    <div id="dataModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 fade-in">
-            <div class="flex justify-between items-center"><h3 class="font-bold text-base">גיבוי, שחזור ואיפוס נתונים</h3><button onclick="closeModal('dataModal')">✕</button></div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">הנתונים נשמרים אוטומטית בדפדפן תחת המפתח <code>lior_weekly_planner_v2</code>.</p>
-            <button onclick="exportJSON()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm">⬇️ ייצוא גיבוי JSON</button>
-            <label class="w-full block text-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold py-2.5 rounded-xl text-sm cursor-pointer">
-                ⬆️ ייבוא גיבוי JSON
-                <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
-            </label>
-            <hr class="border-slate-200 dark:border-slate-800">
-            <button onclick="document.getElementById('resetConfirmBox').classList.remove('hidden')" class="w-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 font-semibold py-2.5 rounded-xl text-sm">🔄 איפוס לברירת מחדל</button>
-            <div id="resetConfirmBox" class="hidden p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 rounded-xl text-center space-y-2">
-                <p class="text-xs font-bold text-rose-700 dark:text-rose-300">לאפס את כל הנתונים לברירת המחדל?</p>
-                <div class="flex justify-center gap-2">
-                    <button onclick="confirmReset()" class="px-3 py-1.5 bg-rose-600 text-white rounded-lg text-xs font-bold">כן, אפס</button>
-                    <button onclick="document.getElementById('resetConfirmBox').classList.add('hidden')" class="px-3 py-1.5 bg-white dark:bg-slate-800 rounded-lg text-xs font-semibold">ביטול</button>
+            <!-- Privacy Note -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
+                <strong>הערת פרטיות כנה:</strong> קוד הכניסה בצד הלקוח מגן מפני צפייה מקרית במכשיר, אך קובץ HTML סטטי במאגר ציבורי ב-GitHub Pages נגיש בקוד המקור למי שמכיר את הכתובת.
+            </div>
+
+            <!-- Backup & Restore -->
+            <div class="space-y-2">
+                <button onclick="exportBackupJSON()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl transition">⬇️ ייצוא גיבוי JSON מלא</button>
+                <label class="w-full block text-center bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 rounded-xl cursor-pointer transition">
+                    ⬆️ ייבוא גיבוי JSON
+                    <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                </label>
+                <button onclick="document.getElementById('resetConfirmBox').classList.remove('hidden')" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold py-2.5 rounded-xl transition">🔄 איפוס נתונים לברירת מחדל</button>
+                <div id="resetConfirmBox" class="hidden bg-rose-50 border border-rose-300 rounded-xl p-3 text-center space-y-2">
+                    <p class="text-xs font-bold text-rose-800">האם אתה בטוח? כל השינויים הלא מגובים יימחקו.</p>
+                    <div class="flex justify-center gap-2">
+                        <button onclick="confirmResetDefaults()" class="bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">כן, אפס הכל</button>
+                        <button onclick="document.getElementById('resetConfirmBox').classList.add('hidden')" class="bg-white border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg">ביטול</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-xl shadow-lg text-xs sm:text-sm font-bold"></div>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-4 py-2 rounded-xl shadow-lg text-xs font-bold"></div>
 
+    <!-- ===================================================== -->
+    <!-- APPLICATION LOGIC                                     -->
+    <!-- ===================================================== -->
     <script>
+        // ==========================================================
+        // הגדרת קוד כניסה ראשוני (ברירת מחדל)
+        // ==========================================================
+        const DEFAULT_PIN = '2468'; // לשינוי קוד ברירת המחדל לפני העלאה ל-GitHub
+
         const STORAGE_KEY = 'lior_weekly_planner_v2';
+        const PIN_HASH_KEY = 'lior_planner_pin_hash_v1';
+        const UNLOCK_KEY = 'lior_planner_unlocked_v1';
 
         const WEEKS = [
-            { id: 0, label: 'השבוע', range: '27/12 – 02/01/2027', start: '2026-12-27' },
-            { id: 1, label: 'שבוע 2', range: '03/01 – 09/01/2027', start: '2027-01-03' },
-            { id: 2, label: 'שבוע 3', range: '10/01 – 16/01/2027', start: '2027-01-10' },
-            { id: 3, label: 'שבוע 4', range: '17/01 – 23/01/2027', start: '2027-01-17' },
-            { id: 4, label: 'שבוע 5 (סיום סמסטר)', range: '24/01 – 30/01/2027', start: '2027-01-24' }
+            { id: 0, label: 'שבוע 1', range: '27/12/2026 – 02/01/2027', start: '2026-12-27' },
+            { id: 1, label: 'שבוע 2', range: '03/01/2027 – 09/01/2027', start: '2027-01-03' },
+            { id: 2, label: 'שבוע 3', range: '10/01/2027 – 16/01/2027', start: '2027-01-10' },
+            { id: 3, label: 'שבוע 4', range: '17/01/2027 – 23/01/2027', start: '2027-01-17' },
+            { id: 4, label: 'שבוע 5', range: '24/01/2027 – 30/01/2027', start: '2027-01-24' }
         ];
 
         const DAY_NAMES = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 
-        const CAT_STYLES = {
-            olaf: { label: 'אולף (בוקר)', icon: '🐾', bg: 'bg-amber-50 dark:bg-amber-950/30', border: 'border-r-amber-500', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200' },
-            work: { label: 'עבודה', icon: '💼', bg: 'bg-slate-50 dark:bg-slate-800/40', border: 'border-r-blue-600', badge: 'bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200' },
-            live: { label: 'שיעור חי', icon: '🟣', bg: 'bg-indigo-50/70 dark:bg-indigo-950/30', border: 'border-r-indigo-600', badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200' },
-            catchup: { label: 'השלמה / הקלטה', icon: '🟢', bg: 'bg-emerald-50/70 dark:bg-emerald-950/30', border: 'border-r-emerald-500', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200' },
-            deadline: { label: 'דדליין / הגשה', icon: '🔴', bg: 'bg-rose-50 dark:bg-rose-950/40', border: 'border-r-rose-600', badge: 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200' },
-            home: { label: 'מטלות הבית', icon: '🏠', bg: 'bg-pink-50/60 dark:bg-pink-950/20', border: 'border-r-rose-400', badge: 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200' },
-            personal: { label: 'אישי / אחר', icon: '✨', bg: 'bg-teal-50/60 dark:bg-teal-950/20', border: 'border-r-teal-500', badge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200' }
+        const CAT_META = {
+            all:      { label: 'הכל', icon: '✨', badge: 'bg-slate-200 text-slate-800', border: 'border-r-slate-400', bg: 'bg-slate-50' },
+            work:     { label: 'עבודה', icon: '💼', badge: 'bg-blue-100 text-blue-800', border: 'border-r-blue-600', bg: 'bg-blue-50/40' },
+            study:    { label: 'לימודים', icon: '🟣', badge: 'bg-indigo-100 text-indigo-800', border: 'border-r-indigo-600', bg: 'bg-indigo-50/50' },
+            catchup:  { label: 'השלמות', icon: '🟠', badge: 'bg-amber-100 text-amber-800', border: 'border-r-amber-500', bg: 'bg-amber-50/50' },
+            deadline: { label: 'הגשות', icon: '🔴', badge: 'bg-rose-100 text-rose-800', border: 'border-r-rose-600', bg: 'bg-rose-50/50' },
+            home:     { label: 'בית ואולף', icon: '🏠', badge: 'bg-emerald-100 text-emerald-800', border: 'border-r-emerald-500', bg: 'bg-emerald-50/40' }
         };
 
         const DEFAULT_PREP_ITEMS = [
-            'טיול בוקר 06:00: רצועה, שקיות ונעליים מוכנות ליד הדלת',
-            'עבודה 06:30: בגדי עבודה, כלי עבודה/תיק, בקבוק מים והכנה לנס קפה של הבוקר',
-            'אוכל למחר: סידור קופסת אוכל / ארוחת בוקר קלה ולקיחת חטיף',
-            'לימודים: מטען ומחשב נייד טעונים, קישור זום / ציוד לנסיעה לקמפוס מוכן',
-            'סדר בית מהיר (10 דק׳): שטיפת כלים, פינוי שולחן לימודים, הורדת זבל',
-            'לוגיסטיקה ושינה: העברת פלאפון לטעינה, שעון מעורר ל-05:45 (לפני הטיול ב-06:00)'
+            'הכנת בגדי עבודה וכלים',
+            'הכנת ציוד ואוכל',
+            'הטענת מחשב/אייפד/טלפון',
+            'הכנת בקבוק מים ונס קפה לבוקר',
+            'וידוא קישורי זום למחר',
+            'בחירת משימת השלמה מרכזית'
         ];
 
+        // ---- Utility Helpers ----
         function addDays(dateStr, days) {
             const d = new Date(dateStr + 'T12:00:00');
             d.setDate(d.getDate() + days);
             return d.toISOString().slice(0, 10);
         }
-
-        function formatDateHe(dateStr) {
+        function fmtDateHe(dateStr) {
             const [y, m, d] = dateStr.split('-');
             return `${d}/${m}/${y}`;
         }
-
-        function timeToMin(t) {
-            const [h, m] = (t || '00:00').split(':').map(Number);
-            return h * 60 + m;
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+        }
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
         }
 
+        // ---- SHA-256 Hashing with file:// fallback ----
+        async function hashPin(pin) {
+            const salted = 'lior_salt_v1::' + String(pin);
+            if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+                try {
+                    const buf = new TextEncoder().encode(salted);
+                    const digest = await window.crypto.subtle.digest('SHA-256', buf);
+                    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+                } catch (e) { /* fallback below */ }
+            }
+            // Deterministic fallback hash for plain file:// without crypto.subtle
+            let h1 = 0xdeadbeef ^ salted.length;
+            let h2 = 0x41c6ce57 ^ salted.length;
+            for (let i = 0; i < salted.length; i++) {
+                const ch = salted.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+        }
+
+        async function getStoredPinHash() {
+            const custom = localStorage.getItem(PIN_HASH_KEY);
+            if (custom) return custom;
+            return await hashPin(DEFAULT_PIN);
+        }
+
+        // ---- Passcode Lock Logic ----
+        let enteredPin = '';
+        let wrongAttempts = 0;
+        let lockoutUntil = 0;
+        let lockoutInterval = null;
+
+        function updatePinDots(isError = false) {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, i) => {
+                if (isError) {
+                    dot.className = 'pin-dot w-4 h-4 rounded-full border-2 border-rose-500 bg-rose-500 transition-all duration-150';
+                } else if (i < enteredPin.length) {
+                    dot.className = 'pin-dot w-4 h-4 rounded-full border-2 border-indigo-400 bg-indigo-400 scale-110 transition-all duration-150';
+                } else {
+                    dot.className = 'pin-dot w-4 h-4 rounded-full border-2 border-indigo-300/60 transition-all duration-150';
+                }
+            });
+        }
+
+        function startLockoutCountdown() {
+            const msgEl = document.getElementById('lockMessage');
+            clearInterval(lockoutInterval);
+            lockoutInterval = setInterval(() => {
+                const rem = Math.ceil((lockoutUntil - Date.now()) / 1000);
+                if (rem <= 0) {
+                    clearInterval(lockoutInterval);
+                    msgEl.textContent = '';
+                    wrongAttempts = 0;
+                } else {
+                    msgEl.textContent = `יותר מדי ניסיונות שגויים — המתן ${rem} שניות`;
+                }
+            }, 300);
+        }
+
+        function pinPress(digit) {
+            if (Date.now() < lockoutUntil) return;
+            if (enteredPin.length >= 4) return;
+            enteredPin += digit;
+            updatePinDots();
+            if (enteredPin.length === 4) {
+                verifyEnteredPin();
+            }
+        }
+        function pinBackspace() {
+            if (Date.now() < lockoutUntil) return;
+            enteredPin = enteredPin.slice(0, -1);
+            updatePinDots();
+        }
+        function pinClear() {
+            if (Date.now() < lockoutUntil) return;
+            enteredPin = '';
+            updatePinDots();
+            document.getElementById('lockMessage').textContent = '';
+        }
+
+        async function verifyEnteredPin() {
+            const inputHash = await hashPin(enteredPin);
+            const expectedHash = await getStoredPinHash();
+            if (inputHash === expectedHash) {
+                const remember = document.getElementById('rememberDeviceCheck').checked;
+                if (remember) {
+                    localStorage.setItem(UNLOCK_KEY, '1');
+                } else {
+                    sessionStorage.setItem(UNLOCK_KEY, '1');
+                }
+                wrongAttempts = 0;
+                enteredPin = '';
+                updatePinDots();
+                unlockAppUI();
+            } else {
+                wrongAttempts++;
+                updatePinDots(true);
+                const container = document.getElementById('pinDotsContainer');
+                container.classList.remove('shake');
+                void container.offsetWidth;
+                container.classList.add('shake');
+                if (wrongAttempts >= 5) {
+                    lockoutUntil = Date.now() + 15000;
+                    startLockoutCountdown();
+                } else {
+                    document.getElementById('lockMessage').textContent = `קוד שגוי (${wrongAttempts}/5)`;
+                }
+                setTimeout(() => {
+                    enteredPin = '';
+                    updatePinDots();
+                }, 400);
+            }
+        }
+
+        function unlockAppUI() {
+            document.getElementById('lockScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            document.getElementById('appShell').classList.add('flex');
+            renderAll();
+        }
+
+        function lockApp() {
+            localStorage.removeItem(UNLOCK_KEY);
+            sessionStorage.removeItem(UNLOCK_KEY);
+            enteredPin = '';
+            updatePinDots();
+            document.getElementById('lockMessage').textContent = '';
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('flex');
+            document.getElementById('lockScreen').classList.remove('hidden');
+        }
+
+        // Physical keyboard support on lock screen
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lockScreen').classList.contains('hidden')) return;
+            if (e.key >= '0' && e.key <= '9') pinPress(e.key);
+            else if (e.key === 'Backspace') pinBackspace();
+            else if (e.key === 'Escape') pinClear();
+        });
+
+        async function handleChangePin(e) {
+            e.preventDefault();
+            const oldP = document.getElementById('pinOld').value.trim();
+            const newP = document.getElementById('pinNew').value.trim();
+            const confP = document.getElementById('pinConfirm').value.trim();
+            const msg = document.getElementById('pinChangeMsg');
+
+            if (!/^\d{4}$/.test(newP)) {
+                msg.className = 'text-[11px] font-bold text-rose-600';
+                msg.textContent = 'הקוד החדש חייב להכיל 4 ספרות';
+                return;
+            }
+            if (newP !== confP) {
+                msg.className = 'text-[11px] font-bold text-rose-600';
+                msg.textContent = 'הקוד החדש ואימות הקוד אינם תואמים';
+                return;
+            }
+            const oldHash = await hashPin(oldP);
+            const expectedHash = await getStoredPinHash();
+            if (oldHash !== expectedHash) {
+                msg.className = 'text-[11px] font-bold text-rose-600';
+                msg.textContent = 'הקוד הנוכחי שגוי';
+                return;
+            }
+            const newHash = await hashPin(newP);
+            localStorage.setItem(PIN_HASH_KEY, newHash);
+            document.getElementById('pinOld').value = '';
+            document.getElementById('pinNew').value = '';
+            document.getElementById('pinConfirm').value = '';
+            msg.className = 'text-[11px] font-bold text-emerald-600';
+            msg.textContent = 'הקוד עודכן בהצלחה!';
+            showToast('קוד הכניסה עודכן במכשיר זה');
+        }
+
+        // ---- Default Planner Data ----
         function buildDefaultEvents() {
             const events = [];
-            let idx = 1;
-            const push = (date, start, end, category, title, location = '', notes = '', cancelled = false) => {
-                events.push({ id: `ev_${idx++}`, date, start, end, category, title, location, notes, done: false, cancelled });
+            let id = 1;
+            const add = (date, start, end, category, title, location = '', notes = '', opts = {}) => {
+                events.push({
+                    id: `ev_${id++}`,
+                    date, start, end, category, title, location, notes,
+                    done: false,
+                    cancelled: !!opts.cancelled,
+                    recommended: !!opts.recommended,
+                    badge: opts.badge || ''
+                });
             };
 
-            // Generate 5 full weeks of Olaf morning walk, Work (Sun-Thu), and Yedion classes
             WEEKS.forEach((w, wIdx) => {
                 for (let d = 0; d < 7; d++) {
                     const dt = addDays(w.start, d);
-                    // ONLY morning walk with Olaf at 06:00-06:25
-                    push(dt, '06:00', '06:25', 'olaf', 'טיול בוקר עם אולף', 'בחוץ', 'הטיול היחיד בבוקר לפני היציאה לעבודה');
-                    // Work Sun-Thu 06:30-15:30
+                    // Daily morning walk with Olaf ONLY (06:00-06:25)
+                    add(dt, '06:00', '06:25', 'home', 'טיול בוקר עם אולף', 'בחוץ', 'הטיול היחיד בבוקר לפני העבודה');
+                    // Work Sun-Thu 06:30-15:30 (NO Friday work block)
                     if (d <= 4) {
-                        push(dt, '06:30', '15:30', 'work', 'עבודה', 'שטח / משרד', 'שעות עבודה קבועות');
+                        add(dt, '06:30', '15:30', 'work', 'עבודה - ליאור שירותי חשמל / שגרה', 'שטח / לקוחות', 'שעות עבודה קבועות');
                     }
-                    // Regular live classes for weeks 1-4 (indices 0-3)
+                    // Regular live classes for Weeks 1-4
                     if (wIdx <= 3) {
                         if (d === 0) {
-                            push(dt, '17:00', '19:20', 'live', 'ניהול פרויקט תוכנה (ד״ר אריה יעקבי)', 'כיתה 511 בניין A / למידה בזום');
-                            push(dt, '19:40', '22:00', 'live', 'מבוא למדע הנתונים (פרופ׳ איגור קנובסקי)', 'כיתה 511 בניין A / למידה בזום');
+                            add(dt, '17:00', '19:20', 'study', 'ניהול פרויקט תוכנה (ד"ר יעקבי אריה)', 'כיתה 511 בניין A / למידה בזום');
+                            add(dt, '19:40', '22:00', 'study', 'מבוא למדע הנתונים (פרופ\' קנובסקי איגור)', 'כיתה 511 בניין A / למידה בזום');
                         }
                         if (d === 2) {
-                            push(dt, '19:40', '22:00', 'live', 'יזמות (ד״ר אלירן סולודוחה)', 'כיתה 353 בניין B (פרונטלי + תמיכת זום)');
+                            add(dt, '19:40', '22:00', 'study', 'יזמות (ד"ר סולודוחה אלירן)', 'כיתה 353 בניין B, פרונטלי+זום');
                         }
                         if (d === 3) {
                             if (dt === '2027-01-20') {
-                                push(dt, '18:00', '21:15', 'live', 'אנגלית מתקדמים ב׳ — **השיעור מבוטל**', 'זום מרחוק בלבד', 'בוטל לפי הידיעון', true);
+                                add(dt, '18:00', '21:15', 'study', 'אנגלית מתקדמים ב\' — שיעור מבוטל!', 'זום בלבד', 'בוטל לפי הידיעון', { cancelled: true });
                             } else {
-                                push(dt, '18:00', '21:15', 'live', 'אנגלית מתקדמים ב׳ (מר אלן מיכאל לוי)', 'זום מרחוק בלבד');
+                                add(dt, '18:00', '21:15', 'study', 'אנגלית מתקדמים ב\' (מר לוי אלן מיכאל)', 'זום בלבד');
                             }
                         }
                         if (d === 4) {
-                            push(dt, '20:15', '21:45', 'live', 'מבוא למדע הנתונים — תרגול (מר צביאל סגל)', 'זום מרחוק בלבד');
+                            add(dt, '20:15', '21:45', 'study', 'תרגול מבוא למדע הנתונים (מר סגל צביאל)', 'זום בלבד');
                         }
                         if (d === 5) {
-                            push(dt, '08:15', '10:35', 'live', 'סמינר במערכות מידע (אנגלית) (ד״ר רונלד סטי)', 'זום מרחוק בלבד');
-                            push(dt, '10:55', '13:15', 'live', 'פיתוח אפליקציות (פרופ׳ איגור קנובסקי)', 'זום מרחוק בלבד');
+                            add(dt, '08:15', '10:35', 'study', 'סמינר במערכות מידע (אנגלית) (ד"ר סטי רונלד)', 'זום בלבד');
+                            add(dt, '10:55', '13:15', 'study', 'פיתוח אפליקציות (פרופ\' קנובסקי איגור)', 'זום בלבד');
                         }
                     }
                 }
             });
 
-            // Week 5 exceptions (24/01 - 30/01/2027)
-            push('2027-01-24', '17:00', '19:20', 'live', 'ניהול פרויקט תוכנה (ד״ר אריה יעקבי)', 'כיתה 511 בניין A / למידה בזום');
-            push('2027-01-24', '19:40', '22:00', 'live', 'מבוא למדע הנתונים (פרופ׳ איגור קנובסקי)', 'כיתה 511 בניין A / למידה בזום');
-            push('2027-01-25', '17:00', '19:20', 'live', 'ניהול פרויקט תוכנה — יום שונה! (ד״ר אריה יעקבי)', 'זום מרחוק בלבד', 'שינוי יום מהידיעון');
-            push('2027-01-26', '19:40', '22:00', 'live', 'יזמות — כיתה שונה! (ד״ר אלירן סולודוחה)', 'כיתה 462 בניין C (פרונטלי + תמיכת זום)', 'שינוי כיתה מהידיעון');
-            push('2027-01-27', '18:00', '21:15', 'live', 'אנגלית מתקדמים ב׳ (מר אלן מיכאל לוי)', 'זום מרחוק בלבד');
-            push('2027-01-29', '08:15', '10:35', 'live', 'סמינר במערכות מידע (אנגלית) (ד״ר רונלד סטי)', 'זום מרחוק בלבד', 'תגית: סיום סמסטר א׳ 🎉');
+            // Week 5 specific schedule (24/01/2027 - 30/01/2027)
+            add('2027-01-24', '17:00', '19:20', 'study', 'ניהול פרויקט תוכנה (ד"ר יעקבי אריה)', 'כיתה 511 בניין A / למידה בזום');
+            add('2027-01-24', '19:40', '22:00', 'study', 'מבוא למדע הנתונים (פרופ\' קנובסקי איגור)', 'כיתה 511 בניין A / למידה בזום');
+            add('2027-01-25', '17:00', '19:20', 'study', 'ניהול פרויקט תוכנה (ד"ר יעקבי אריה)', 'זום בלבד', 'יום שונה מהרגיל!', { badge: 'יום שונה!' });
+            add('2027-01-26', '19:40', '22:00', 'study', 'יזמות (ד"ר סולודוחה אלירן)', 'כיתה 462 בניין C, פרונטלי+זום', 'שינוי כיתה!', { badge: 'כיתה שונה!' });
+            add('2027-01-27', '18:00', '21:15', 'study', 'אנגלית מתקדמים ב\' (מר לוי אלן מיכאל)', 'זום בלבד');
+            add('2027-01-29', '08:15', '10:35', 'study', 'סמינר במערכות מידע (אנגלית) (ד"ר סטי רונלד)', 'זום בלבד', 'סיום סמסטר א׳', { badge: 'סיום סמסטר א׳ 🎉' });
 
-            // Exact Deadlines
-            push('2026-12-31', '21:55', '23:55', 'deadline', 'דדליין הגשה: פרויקט גמר — מסמך ייזום', 'פרופ׳ מיכה חנני', 'עדיפות קריטית P0');
-            push('2027-01-10', '07:00', '09:00', 'deadline', 'דדליין הגשה: פיתוח אפליקציות — HW2', 'פרופ׳ איגור קנובסקי', 'הגשה בשעת בוקר!');
-            push('2027-01-15', '12:00', '13:00', 'deadline', 'דדליין: סמינר מערכות מידע — פרזנטציה', 'ד״ר רונלד סטי', 'לעדכן שעה מדויקת');
-            push('2027-01-22', '21:00', '23:00', 'deadline', 'דדליין הגשה: סמינר במערכות מידע — פרויקט סופי', 'ד״ר רונלד סטי');
+            // Deadlines
+            add('2026-12-31', '21:55', '23:55', 'deadline', 'דדליין: פרויקט גמר - מסמך ייזום', 'פרופ\' חנני מיכה');
+            add('2027-01-10', '07:00', '09:00', 'deadline', 'דדליין: פיתוח אפליקציות - HW2', 'פרופ\' קנובסקי איגור');
+            add('2027-01-15', '12:00', '13:00', 'deadline', 'דדליין: סמינר במערכות מידע - פרזנטציה', 'לפי הרשימה הכתובה');
+            add('2027-01-22', '21:00', '23:00', 'deadline', 'דדליין: סמינר במערכות מידע - פרויקט סופי', 'ד"ר סטי רונלד');
 
-            // Week 1 Smart Catch-up & Home Schedule (27/12 - 02/01)
-            push('2026-12-27', '15:45', '16:45', 'catchup', 'השלמה: ניהול פרויקט (אריה) — שיעור 7', 'בבית', 'חזרה מהירה לפני השיעור ב-17:00');
-            push('2026-12-27', '22:00', '22:20', 'home', 'הכנה ליום שני וסדר קצר', 'בבית');
-
-            push('2026-12-28', '16:00', '16:45', 'home', 'בית: כביסה, סדר במטבח ורשימת קניות', 'בבית');
-            push('2026-12-28', '17:00', '19:30', 'deadline', 'הגשה קריטית: פרויקט גמר — כתיבת מסמך ייזום', 'בבית', 'עבודה ממוקדת');
-            push('2026-12-28', '19:45', '21:15', 'catchup', 'השלמה: יזמות — שיעורים 1–2', 'בבית', 'מהירות צפייה 1.5x');
-
-            push('2026-12-29', '16:00', '17:45', 'deadline', 'פרויקט גמר — המשך והגהת מסמך ייזום', 'בבית');
-            push('2026-12-29', '18:00', '19:15', 'catchup', 'השלמה: יזמות — שיעור 3', 'בבית', 'וארגון ליציאה/זום לפני 19:40');
-
-            push('2026-12-30', '16:00', '17:30', 'deadline', 'פרויקט גמר — סגירה סופית וייצוא מסמך ייזום', 'בבית');
-            push('2026-12-30', '21:20', '22:00', 'home', 'בית: סדר ערב קל והכנת תיק למחר', 'בבית');
-
-            push('2026-12-31', '16:00', '17:30', 'deadline', 'הגשה מוקדמת של מסמך ייזום', 'בבית', 'לפני תרגול הערב ודדליין 21:55!');
-            push('2026-12-31', '17:45', '19:15', 'catchup', 'השלמה: מבוא למדע הנתונים (איגור 1) — שיעור 4', 'בבית', 'הכנה לתרגול');
-            push('2026-12-31', '19:20', '20:00', 'home', 'בית: קניות קטנות/סידור וארוחת ערב', 'בבית', 'לפני התרגול ב-20:15');
-
-            push('2027-01-01', '14:00', '16:00', 'catchup', 'עבודה: פיתוח אפליקציה — HW2', 'בבית', 'לקראת דדליין 10/1');
-            push('2027-01-01', '16:15', '17:45', 'catchup', 'השלמה: מבוא למדע הנתונים (איגור 1) — שיעור 5', 'בבית', '+ בדיקת שיעור צביאל');
-
-            push('2027-01-02', '10:00', '12:00', 'catchup', 'השלמה: יזמות — שיעורים 4–5', 'בבית');
-            push('2027-01-02', '14:00', '15:30', 'catchup', 'סמינר מערכות מידע — תכנון ושלד לפרזנטציה', 'בבית', 'דדליין 15/1');
-            push('2027-01-02', '17:00', '18:30', 'home', 'בית: הכנת אוכל לשבוע ותכנון שבוע הבא', 'בבית');
+            // Suggested Catch-up Blocks (Week 1)
+            add('2026-12-27', '16:00', '16:50', 'catchup', 'ניהול פרויקט תוכנה - השלמת שיעור 7', 'בבית', 'לפני השיעור ב-17:00', { recommended: true });
+            add('2026-12-28', '16:00', '18:30', 'catchup', 'פרויקט גמר - כתיבת מסמך ייזום', 'בבית', 'התקדמות קריטית לדדליין 31/12', { recommended: true });
+            add('2026-12-29', '16:00', '18:00', 'catchup', 'יזמות - השלמת שיעורים 1–2', 'בבית', 'צפייה במהירות 1.5x', { recommended: true });
+            add('2026-12-30', '16:00', '17:30', 'catchup', 'פרויקט גמר - סגירה והגהת מסמך ייזום', 'בבית', '', { recommended: true });
+            add('2026-12-31', '16:00', '18:00', 'catchup', 'מבוא למדע הנתונים - השלמת שיעור 4', 'בבית', '', { recommended: true });
+            add('2027-01-01', '14:00', '16:30', 'catchup', 'פיתוח אפליקציות - התחלת HW2 ושיעורים 1–2', 'בבית', '', { recommended: true });
+            add('2027-01-02', '10:30', '13:00', 'catchup', 'יזמות - השלמת שיעורים 3–4', 'בבית', '', { recommended: true });
 
             return events;
         }
@@ -636,97 +933,86 @@
             return {
                 events: buildDefaultEvents(),
                 submissions: [
-                    { id: 's1', title: 'פרויקט גמר — מסמך ייזום', lecturer: 'פרופ׳ מיכה חנני', date: '2026-12-31', time: '21:55', priority: 'P0', done: false },
-                    { id: 's2', title: 'פיתוח אפליקציה — HW2', lecturer: 'פרופ׳ איגור קנובסקי', date: '2027-01-10', time: '07:00', priority: 'P1', done: false },
-                    { id: 's3', title: 'סמינר מערכות מידע — פרזנטציה', lecturer: 'ד״ר רונלד סטי', date: '2027-01-15', time: '12:00', priority: 'P1', done: false },
-                    { id: 's4', title: 'סמינר מערכות מידע (אנגלית) — פרויקט סופי', lecturer: 'ד״ר רונלד סטי', date: '2027-01-22', time: '21:00', priority: 'P2', done: false },
-                    { id: 's5', title: 'פרויקט גמר — מסמך אפיון', lecturer: 'פרופ׳ מיכה חנני', date: '2027-03-31', time: '21:55', priority: 'FUTURE', done: false }
+                    { id: 's1', title: 'פרויקט גמר - מסמך ייזום', course: 'פרופ\' חנני מיכה', date: '2026-12-31', time: '23:55', note: 'דדליין קריטי!', done: false },
+                    { id: 's2', title: 'פיתוח אפליקציות - HW2', course: 'פרופ\' קנובסקי איגור', date: '2027-01-10', time: '09:00', note: 'הגשת בוקר', done: false },
+                    { id: 's3', title: 'סמינר מערכות מידע - פרזנטציה', course: 'ד"ר סטי רונלד', date: '2027-01-15', time: '12:00', note: 'לפי הרשימה הכתובה: 15/01/2027; הפרויקט הסופי בידיעון: 22/01/2027 23:00', done: false },
+                    { id: 's4', title: 'פיתוח אפליקציות - עבודה קבוצתית מועד 1', course: 'פרופ\' קנובסקי איגור', date: '2027-02-22', time: '23:59', note: 'מועד 1', done: false },
+                    { id: 's5', title: 'פרויקט גמר - מסמך אפיון', course: 'פרופ\' חנני מיכה', date: '2027-03-31', time: '23:55', note: 'סמסטר ב׳', done: false }
                 ],
                 courses: [
-                    { id: 'c1', name: 'יזמות', lecturer: 'ד״ר אלירן סולודוחה', lessons: [1,2,3,4,5,6,7,8,9,10,11,12,13], done: [], note: '' },
-                    { id: 'c2', name: 'ניהול פרויקט תוכנה', lecturer: 'ד״ר אריה יעקבי', lessons: [7], done: [], note: '' },
-                    { id: 'c3', name: 'מבוא למדע הנתונים — הרצאה (איגור 1)', lecturer: 'פרופ׳ איגור קנובסקי', lessons: [4,5,6,7,8], done: [], note: '' },
-                    { id: 'c4', name: 'תרגול מבוא למדע הנתונים (צביאל)', lecturer: 'מר צביאל סגל', lessons: [7,8], done: [], note: 'לבדוק בכתב היד אם שיעור 7 או 4 — ניתן לערוך כאן' },
-                    { id: 'c5', name: 'פיתוח אפליקציה (איגור 2)', lecturer: 'פרופ׳ איגור קנובסקי', lessons: [1,2,3,4,5,6,7,8,9], done: [], note: 'לבדוק בכתב היד אם 1–9 או 7–9 — ניתן לערוך כאן' }
+                    { id: 'c1', name: 'יזמות', lecturer: 'ד"ר סולודוחה אלירן', lessons: [1,2,3,4,5,6,7,8,9,10,11,12,13], done: [] },
+                    { id: 'c2', name: 'ניהול פרויקט תוכנה', lecturer: 'ד"ר יעקבי אריה', lessons: [7], done: [] },
+                    { id: 'c3', name: 'מבוא למדע הנתונים', lecturer: 'פרופ\' קנובסקי איגור', lessons: [4,5,6,7,8], done: [] },
+                    { id: 'c4', name: 'תרגול מבוא למדע הנתונים', lecturer: 'מר סגל צביאל', lessons: [7,8], done: [] },
+                    { id: 'c5', name: 'פיתוח אפליקציות', lecturer: 'פרופ\' קנובסקי איגור', lessons: [1,2,3,4,5,6,7,8,9], done: [] }
                 ],
                 taskBank: [
-                    { id: 'tb1', title: 'כביסה, קיפול וארגון ארון', category: 'home', done: false },
-                    { id: 'tb2', title: 'קניות שבועיות והשלמות למקרר', category: 'home', done: false },
-                    { id: 'tb3', title: 'הכנת אוכל / ארוחות לשבוע', category: 'home', done: false },
-                    { id: 'tb4', title: 'סדר וניקיון מהיר במטבח ובסלון', category: 'home', done: false },
-                    { id: 'tb5', title: 'מעקב הצעות מחיר / מיילים / חשבוניות פתוחות בעסק', category: 'work', done: false },
-                    { id: 'tb6', title: 'בדיקת ציוד וכלים ליום עבודה של מחר', category: 'work', done: false },
-                    { id: 'tb7', title: 'מעבר על מיילים מהאקדמיה / מערכת המידע', category: 'catchup', done: false }
+                    { id: 'tb1', title: 'קניות לשבוע', category: 'errands', priority: 'medium', done: false },
+                    { id: 'tb2', title: 'הכנת אוכל לאולף', category: 'home', priority: 'high', done: false },
+                    { id: 'tb3', title: 'כביסה וסידור הבית', category: 'home', priority: 'medium', done: false },
+                    { id: 'tb4', title: 'מעקב הצעות מחיר / חשבוניות ליאור שירותי חשמל', category: 'work', priority: 'high', done: false },
+                    { id: 'tb5', title: 'סיכום מטלות אקדמיות', category: 'catchup', priority: 'medium', done: false }
                 ],
                 prepItems: [...DEFAULT_PREP_ITEMS],
-                prepByDate: {},
+                prepChecked: [],
+                prepNote: '',
                 exams: [
-                    { id: 'ex1', type: 'exam', title: 'מבחן: אנגלית מתקדמים ב׳ (מר אלן מיכאל לוי)', date: '2027-02-01', start: '16:00', end: '18:15', location: 'משולבת פרונטלית | בניין A' },
-                    { id: 'ex2', type: 'marathon', title: 'מרתון: ניהול פרויקט תוכנה (ד״ר אריה יעקבי)', date: '2027-02-01', start: '16:00', end: '17:30', location: 'זום (מתנגש עם אנגלית!)' },
-                    { id: 'ex3', type: 'exam', title: 'מבחן: ניהול פרויקט תוכנה (ד״ר אריה יעקבי)', date: '2027-02-03', start: '16:00', end: '18:00', location: 'אמריקאית פרונטלית | בניין B' },
-                    { id: 'ex4', type: 'marathon', title: 'מרתון: יזמות (ד״ר אלירן סולודוחה)', date: '2027-02-08', start: '17:00', end: '18:30', location: 'פרונטלי + זום' },
-                    { id: 'ex5', type: 'exam', title: 'מבחן: יזמות (ד״ר אלירן סולודוחה)', date: '2027-02-10', start: '16:00', end: '18:00', location: 'אמריקאית פרונטלית | בניין C' },
-                    { id: 'ex6', type: 'marathon', title: 'מרתון: מבוא למדע הנתונים (פרופ׳ איגור קנובסקי)', date: '2027-02-14', start: '16:00', end: '17:30', location: 'זום' },
-                    { id: 'ex7', type: 'exam', title: 'מבחן: מבוא למדע הנתונים (פרופ׳ איגור קנובסקי)', date: '2027-02-16', start: '16:00', end: '17:15', location: 'אמריקאית פרונטלית | חדר טרם נקבע' },
-                    { id: 'ex8', type: 'group', title: 'מועד 1 (עבודה קבוצתית): פיתוח אפליקציות (פרופ׳ איגור קנובסקי)', date: '2027-02-22', start: '23:59', end: '23:59', location: 'הגשה מקוונת' }
+                    { id: 'ex1', date: '2027-02-01', time: '16:00–17:30', title: 'מרתון ניהול פרויקט תוכנה (זום, יעקבי אריה)', type: 'marathon', conflict: true },
+                    { id: 'ex2', date: '2027-02-01', time: '16:00–18:15', title: 'בחינה מועד 1: אנגלית מתקדמים ב\' (משולבת פרונטלית, בניין A)', type: 'exam', conflict: true },
+                    { id: 'ex3', date: '2027-02-03', time: '16:00–18:00', title: 'בחינה מועד 1: ניהול פרויקט תוכנה (אמריקאית פרונטלית, בניין B)', type: 'exam', conflict: false },
+                    { id: 'ex4', date: '2027-02-08', time: '17:00–18:30', title: 'מרתון יזמות (זום, סולודוחה אלירן)', type: 'marathon', conflict: false },
+                    { id: 'ex5', date: '2027-02-10', time: '16:00–18:00', title: 'בחינה מועד 1: יזמות (אמריקאית פרונטלית, בניין C)', type: 'exam', conflict: false },
+                    { id: 'ex6', date: '2027-02-14', time: '16:00–17:30', title: 'מרתון מבוא למדע הנתונים (זום, קנובסקי איגור)', type: 'marathon', conflict: false },
+                    { id: 'ex7', date: '2027-02-16', time: '16:00–17:15', title: 'בחינה מועד 1: מבוא למדע הנתונים (אמריקאית פרונטלית, חדר טרם נקבע)', type: 'exam', conflict: false },
+                    { id: 'ex8', date: '2027-02-22', time: 'כל היום', title: 'מועד 1 עבודה קבוצתית: פיתוח אפליקציות (פרופ\' קנובסקי איגור)', type: 'deadline', conflict: false },
+                    { id: 'ex9', date: '2027-03-31', time: '21:55–23:55', title: 'הגשת פרויקט גמר - מסמך אפיון (פרופ\' חנני מיכה)', type: 'deadline', conflict: false }
                 ]
             };
         }
 
         let state = loadState();
         let activeWeekIdx = 0;
-        let scheduleViewMode = 'list';
+        let scheduleView = 'list';
+        let activeFilter = 'all';
 
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.events)) return parsed;
+                }
             } catch (e) { console.error(e); }
             return getDefaultState();
         }
+
         function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            updateHeaderStats();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const now = new Date();
+                const hhmm = now.toTimeString().slice(0, 5);
+                const text = `נשמר מקומית ✓ ${hhmm}`;
+                document.getElementById('savedIndicator').textContent = text;
+                document.getElementById('savedIndicatorMobile').textContent = text;
+            } catch (e) { console.error(e); }
         }
 
-        function toast(msg) {
-            const el = document.getElementById('toast');
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            setTimeout(() => el.classList.add('hidden'), 2300);
-        }
-
-        function escapeHtml(s) {
-            return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-        }
-
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            localStorage.setItem('lior_theme_v2', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-        }
-        function initTheme() {
-            if (localStorage.getItem('lior_theme_v2') === 'dark') document.documentElement.classList.add('dark');
-        }
-
-        function openModal(id) {
-            const m = document.getElementById(id);
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-        function closeModal(id) {
-            const m = document.getElementById(id);
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        // Tabs
+        // ---- Navigation ----
         function switchTab(tab) {
             ['schedule', 'catchup', 'tasks', 'prep', 'exams'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`tab-${t}`);
-                btn.className = t === tab
-                    ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
-                    : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300';
+                const dBtn = document.getElementById(`dtab-${t}`);
+                if (dBtn) {
+                    dBtn.className = t === tab
+                        ? 'dtab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-indigo-600 text-white shadow'
+                        : 'dtab-btn px-4 py-2 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800';
+                }
+                const mBtn = document.getElementById(`mtab-${t}`);
+                if (mBtn) {
+                    mBtn.className = t === tab
+                        ? 'mtab-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold text-indigo-600 bg-indigo-50'
+                        : 'mtab-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold text-slate-500';
+                }
             });
             if (tab === 'schedule') renderSchedule();
             if (tab === 'catchup') renderCatchup();
@@ -735,111 +1021,76 @@
             if (tab === 'exams') renderExams();
         }
 
-        // Header stats
-        function updateHeaderStats() {
-            const openSubs = state.submissions.filter(s => !s.done).length;
-            document.getElementById('statOpenSubmissions').textContent = openSubs;
-
-            const totalLessons = state.courses.reduce((acc, c) => acc + c.lessons.length, 0);
-            const doneLessons = state.courses.reduce((acc, c) => acc + c.done.length, 0);
-            document.getElementById('statCatchupProgress').textContent = `${doneLessons}/${totalLessons}`;
-
-            const w = WEEKS[activeWeekIdx];
-            const wDates = Array.from({ length: 7 }, (_, i) => addDays(w.start, i));
-            const wEvents = state.events.filter(e => wDates.includes(e.date) && !e.cancelled);
-            const wDone = wEvents.filter(e => e.done).length;
-            const pct = wEvents.length ? Math.round((wDone / wEvents.length) * 100) : 0;
-            document.getElementById('statWeekProgress').textContent = `${pct}%`;
-
-            // Countdown to 31/12/2026 21:55
-            const target = new Date('2026-12-31T21:55:00+02:00');
-            const diffDays = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
-            const cdEl = document.getElementById('deadlineCountdown');
-            if (diffDays > 0) cdEl.textContent = `עוד ${diffDays} ימים`;
-            else if (diffDays === 0) cdEl.textContent = 'היום!';
-            else cdEl.textContent = 'עבר מועד';
-
-            document.getElementById('headerSubtitle').textContent = `סמסטר א׳ • ${w.label} (${w.range})`;
-        }
-
-        // Week selector
+        // ---- TAB 1: Weekly Schedule ----
         function renderWeekSelector() {
-            const el = document.getElementById('weekSelector');
-            el.innerHTML = WEEKS.map(w => `
+            document.getElementById('weekSelector').innerHTML = WEEKS.map(w => `
                 <button onclick="selectWeek(${w.id})" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
-                    w.id === activeWeekIdx
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                        : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
-                }">${w.label} <span class="opacity-80 font-normal hidden sm:inline">(${w.range})</span></button>
+                    w.id === activeWeekIdx ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-indigo-400'
+                }">${w.label}</button>
             `).join('');
+            const cur = WEEKS[activeWeekIdx];
+            document.getElementById('headerWeekLabel').textContent = `${cur.label} • ${cur.range}`;
         }
         function selectWeek(idx) {
             activeWeekIdx = idx;
-            updateHeaderStats();
             renderSchedule();
         }
         function setScheduleView(mode) {
-            scheduleViewMode = mode;
-            document.getElementById('viewModeList').className = mode === 'list' ? 'px-2.5 py-1 rounded-lg transition bg-white dark:bg-slate-700 shadow-sm' : 'px-2.5 py-1 rounded-lg transition text-slate-500 dark:text-slate-400';
-            document.getElementById('viewModeGrid').className = mode === 'grid' ? 'px-2.5 py-1 rounded-lg transition bg-white dark:bg-slate-700 shadow-sm' : 'px-2.5 py-1 rounded-lg transition text-slate-500 dark:text-slate-400';
+            scheduleView = mode;
+            document.getElementById('viewModeList').className = mode === 'list' ? 'px-3 py-1 rounded-lg bg-white shadow-sm text-slate-900' : 'px-3 py-1 rounded-lg text-slate-500';
+            document.getElementById('viewModeGrid').className = mode === 'grid' ? 'px-3 py-1 rounded-lg bg-white shadow-sm text-slate-900' : 'px-3 py-1 rounded-lg text-slate-500';
             renderSchedule();
         }
-
-        function getDayHint(dayIdx) {
-            if (dayIdx === 0) return '15:30–17:00 פנוי';
-            if (dayIdx === 1) return 'יום זהב: ~6 שעות פנויות';
-            if (dayIdx === 2) return '15:30–19:30 פנוי (פרונטלי בערב)';
-            if (dayIdx === 3) return '15:30–18:00 פנוי';
-            if (dayIdx === 4) return '15:30–20:15 פנוי';
-            if (dayIdx === 5) return 'אחרי 13:15 פנוי';
-            return 'יום חופשי להשלמות ומנוחה';
-        }
-
-        function hasOverlap(ev, dayEvents) {
-            if (ev.cancelled) return false;
-            const s1 = timeToMin(ev.start), e1 = timeToMin(ev.end);
-            return dayEvents.some(other => {
-                if (other.id === ev.id || other.cancelled) return false;
-                if (other.category !== 'work' && other.category !== 'live') return false;
-                const s2 = timeToMin(other.start), e2 = timeToMin(other.end);
-                return s1 < e2 && e1 > s2;
-            });
+        function renderFilterChips() {
+            document.getElementById('filterChips').innerHTML = Object.entries(CAT_META).map(([k, v]) => `
+                <button onclick="activeFilter='${k}';renderSchedule();" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+                    activeFilter === k ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'
+                }">${v.icon} ${v.label}</button>
+            `).join('');
         }
 
         function renderSchedule() {
             renderWeekSelector();
+            renderFilterChips();
             const w = WEEKS[activeWeekIdx];
-            const filter = document.getElementById('scheduleCategoryFilter').value;
-            const container = document.getElementById('scheduleContainer');
             const dates = Array.from({ length: 7 }, (_, i) => addDays(w.start, i));
 
-            if (scheduleViewMode === 'grid') {
+            // Week progress
+            const wEvents = state.events.filter(e => dates.includes(e.date) && !e.cancelled);
+            const wDone = wEvents.filter(e => e.done).length;
+            const pct = wEvents.length ? Math.round((wDone / wEvents.length) * 100) : 0;
+            document.getElementById('weekProgressLabel').textContent = `התקדמות השבוע: ${pct}% (${wDone}/${wEvents.length})`;
+            document.getElementById('weekProgressBar').style.width = `${pct}%`;
+            document.getElementById('mobileWeekPct').textContent = `${pct}% הושלמו`;
+
+            const container = document.getElementById('scheduleContainer');
+            if (scheduleView === 'grid') {
                 container.innerHTML = `
                     <div class="overflow-x-auto pb-2">
-                        <div class="grid grid-cols-7 gap-2.5 min-w-[980px]">
+                        <div class="grid grid-cols-7 gap-2 min-w-[960px]">
                             ${dates.map((dt, dIdx) => {
-                                let dEvents = state.events.filter(e => e.date === dt);
-                                if (filter !== 'all') dEvents = dEvents.filter(e => e.category === filter);
-                                dEvents.sort((a, b) => a.start.localeCompare(b.start));
+                                let dEvs = state.events.filter(e => e.date === dt);
+                                if (activeFilter !== 'all') dEvs = dEvs.filter(e => e.category === activeFilter);
+                                dEvs.sort((a,b) => a.start.localeCompare(b.start));
                                 return `
-                                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 flex flex-col gap-2 min-h-[280px]">
-                                        <div class="border-b border-slate-100 dark:border-slate-800 pb-2 flex items-center justify-between">
+                                    <div class="bg-white rounded-2xl border border-slate-200 p-2.5 flex flex-col gap-2 min-h-[260px]">
+                                        <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
                                             <div>
                                                 <div class="text-xs font-extrabold">${DAY_NAMES[dIdx]}</div>
-                                                <div class="text-[11px] text-slate-400">${formatDateHe(dt).slice(0,5)}</div>
+                                                <div class="text-[10px] text-slate-400">${fmtDateHe(dt).slice(0,5)}</div>
                                             </div>
-                                            <button onclick="openEventModal(null, '${dt}')" class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-xs font-bold">+</button>
+                                            <button onclick="openEventModal(null, '${dt}')" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-indigo-100 text-xs font-bold">+</button>
                                         </div>
-                                        <div class="space-y-1.5 flex-1">
-                                            ${dEvents.map(ev => {
-                                                const st = CAT_STYLES[ev.category] || CAT_STYLES.personal;
+                                        <div class="space-y-1.5">
+                                            ${dEvs.map(ev => {
+                                                const m = CAT_META[ev.category] || CAT_META.study;
                                                 return `
-                                                    <div onclick="openEventModal('${ev.id}')" class="cursor-pointer p-2 rounded-xl border-r-4 ${st.border} ${st.bg} text-[11px] ${ev.done ? 'opacity-55 line-through' : ''} ${ev.cancelled ? 'opacity-60 border-dashed border-rose-500' : ''}">
-                                                        <div class="font-mono font-bold text-[10px] opacity-80">${ev.start}–${ev.end}</div>
+                                                    <div onclick="openEventModal('${ev.id}')" class="cursor-pointer p-2 rounded-xl border-r-4 ${m.border} ${m.bg} text-[11px] ${ev.done ? 'opacity-50 line-through' : ''} ${ev.cancelled ? 'opacity-60 line-through' : ''}">
+                                                        <div class="font-mono text-[10px] font-bold text-slate-600">${ev.start}–${ev.end}</div>
                                                         <div class="font-bold leading-snug mt-0.5">${escapeHtml(ev.title)}</div>
                                                     </div>
                                                 `;
-                                            }).join('') || '<div class="text-[11px] text-slate-400 text-center py-4">אין אירועים</div>'}
+                                            }).join('') || '<div class="text-[10px] text-slate-400 text-center py-4">אין אירועים</div>'}
                                         </div>
                                     </div>
                                 `;
@@ -850,44 +1101,41 @@
                 return;
             }
 
-            // List view
+            // Daily List View
             container.innerHTML = `<div class="space-y-3">` + dates.map((dt, dIdx) => {
-                const allDay = state.events.filter(e => e.date === dt);
-                let dEvents = filter === 'all' ? [...allDay] : allDay.filter(e => e.category === filter);
-                dEvents.sort((a, b) => a.start.localeCompare(b.start));
+                let dEvs = state.events.filter(e => e.date === dt);
+                if (activeFilter !== 'all') dEvs = dEvs.filter(e => e.category === activeFilter);
+                dEvs.sort((a,b) => a.start.localeCompare(b.start));
                 return `
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-                        <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2.5 flex-wrap">
-                                <span class="text-base font-extrabold">יום ${DAY_NAMES[dIdx]}</span>
-                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${formatDateHe(dt)}</span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">${getDayHint(dIdx)}</span>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm sm:text-base font-extrabold">יום ${DAY_NAMES[dIdx]}</span>
+                                <span class="text-xs text-slate-500 font-semibold">${fmtDateHe(dt)}</span>
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <button onclick="jumpToPrep('${dt}')" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">🌙 הכנה ליום זה</button>
-                                <button onclick="openEventModal(null, '${dt}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition">+ הוסף ליום זה</button>
-                            </div>
+                            <button onclick="openEventModal(null, '${dt}')" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg">+ הוסף ליום</button>
                         </div>
-                        <div class="divide-y divide-slate-100 dark:divide-slate-800/80">
-                            ${dEvents.map(ev => {
-                                const st = CAT_STYLES[ev.category] || CAT_STYLES.personal;
-                                const overlap = hasOverlap(ev, allDay);
+                        <div class="divide-y divide-slate-100">
+                            ${dEvs.map(ev => {
+                                const m = CAT_META[ev.category] || CAT_META.study;
                                 return `
-                                    <div class="p-3 sm:px-4 flex items-start gap-3 border-r-4 ${st.border} ${st.bg} ${ev.done ? 'opacity-60' : ''} ${ev.cancelled ? 'opacity-65' : ''}">
+                                    <div class="p-3 sm:px-4 flex items-start gap-3 border-r-4 ${m.border} ${m.bg} ${ev.done ? 'opacity-55' : ''}">
                                         <input type="checkbox" ${ev.done ? 'checked' : ''} onchange="toggleEventDone('${ev.id}')" class="mt-1 w-4 h-4 accent-indigo-600 cursor-pointer shrink-0">
                                         <div class="flex-1 min-w-0">
                                             <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                                                <span class="font-mono text-xs font-bold bg-white/80 dark:bg-slate-900/70 px-1.5 py-0.5 rounded border border-slate-200/70 dark:border-slate-700">${ev.start}–${ev.end}</span>
-                                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${st.badge}">${st.icon} ${st.label}</span>
-                                                ${overlap ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900">⚠️ חפיפת זמנים</span>' : ''}
+                                                <span class="font-mono text-xs font-bold bg-white border border-slate-200 px-1.5 py-0.5 rounded">${ev.start}–${ev.end}</span>
+                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${m.badge}">${m.icon} ${m.label}</span>
+                                                ${ev.recommended ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">השלמה מומלצת</span>' : ''}
+                                                ${ev.cancelled ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">בוטל</span>' : ''}
+                                                ${ev.badge ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">${escapeHtml(ev.badge)}</span>` : ''}
                                             </div>
-                                            <div class="text-sm font-bold ${ev.done ? 'line-through' : ''} ${ev.cancelled ? 'text-rose-600 dark:text-rose-400' : ''}">${escapeHtml(ev.title)}</div>
-                                            ${ev.location || ev.notes ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${ev.location ? `📍 ${escapeHtml(ev.location)}` : ''}${ev.location && ev.notes ? ' • ' : ''}${ev.notes ? escapeHtml(ev.notes) : ''}</div>` : ''}
+                                            <div class="text-sm font-bold ${ev.done || ev.cancelled ? 'line-through' : ''}">${escapeHtml(ev.title)}</div>
+                                            ${ev.location || ev.notes ? `<div class="text-xs text-slate-500 mt-0.5">${ev.location ? '📍 ' + escapeHtml(ev.location) : ''}${ev.location && ev.notes ? ' • ' : ''}${escapeHtml(ev.notes)}</div>` : ''}
                                         </div>
-                                        <div class="flex items-center gap-1 shrink-0">
-                                            <button onclick="duplicateEvent('${ev.id}')" title="שכפל" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-white/70 dark:hover:bg-slate-800">⧉</button>
-                                            <button onclick="openEventModal('${ev.id}')" title="ערוך" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-white/70 dark:hover:bg-slate-800">✎</button>
-                                            <button onclick="deleteEvent('${ev.id}')" title="מחק" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-white/70 dark:hover:bg-slate-800">🗑</button>
+                                        <div class="flex items-center gap-0.5 shrink-0">
+                                            <button onclick="duplicateEvent('${ev.id}')" title="שכפל ליום למחרת" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 text-sm">⧉</button>
+                                            <button onclick="openEventModal('${ev.id}')" title="ערוך" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 text-sm">✎</button>
+                                            <button onclick="deleteEvent('${ev.id}')" title="מחק" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-sm">🗑</button>
                                         </div>
                                     </div>
                                 `;
@@ -904,21 +1152,20 @@
         }
         function deleteEvent(id) {
             state.events = state.events.filter(e => e.id !== id);
-            saveState(); renderSchedule(); toast('האירוע נמחק');
+            saveState(); renderSchedule(); showToast('האירוע נמחק');
         }
         function duplicateEvent(id) {
             const ev = state.events.find(e => e.id === id);
             if (ev) {
-                state.events.push({ ...ev, id: 'ev_' + Date.now(), done: false });
-                saveState(); renderSchedule(); toast('האירוע שוכפל');
+                state.events.push({ ...ev, id: 'ev_' + Date.now(), date: addDays(ev.date, 1), done: false });
+                saveState(); renderSchedule(); showToast('האירוע שוכפל ליום למחרת');
             }
         }
-
         function openEventModal(id = null, defaultDate = null) {
             if (id) {
                 const ev = state.events.find(e => e.id === id);
                 if (!ev) return;
-                document.getElementById('eventModalTitle').textContent = 'עריכת אירוע / משימה';
+                document.getElementById('eventModalTitle').textContent = 'עריכת אירוע';
                 document.getElementById('evId').value = ev.id;
                 document.getElementById('evTitle').value = ev.title;
                 document.getElementById('evDate').value = ev.date;
@@ -929,7 +1176,7 @@
                 document.getElementById('evNotes').value = ev.notes || '';
                 document.getElementById('evDone').checked = !!ev.done;
             } else {
-                document.getElementById('eventModalTitle').textContent = 'הוספת אירוע / משימה חדשה';
+                document.getElementById('eventModalTitle').textContent = 'אירוע חדש';
                 document.getElementById('evId').value = '';
                 document.getElementById('evTitle').value = '';
                 document.getElementById('evDate').value = defaultDate || WEEKS[activeWeekIdx].start;
@@ -958,379 +1205,251 @@
             if (id) {
                 const idx = state.events.findIndex(x => x.id === id);
                 if (idx > -1) state.events[idx] = { ...state.events[idx], ...payload };
-                toast('האירוע עודכן');
+                showToast('האירוע עודכן');
             } else {
-                state.events.push({ id: 'ev_' + Date.now(), ...payload, cancelled: false });
-                toast('נוסף ללו״ז');
+                state.events.push({ id: 'ev_' + Date.now(), ...payload });
+                showToast('נוסף ללו״ז');
             }
             saveState(); closeModal('eventModal'); renderSchedule();
         }
 
-        // TAB 2: Catch-up & Submissions
+        // ---- TAB 2: Catch-up & Submissions ----
         function renderCatchup() {
-            const pBadge = { P0: 'bg-rose-600 text-white', P1: 'bg-orange-500 text-white', P2: 'bg-amber-500 text-white', FUTURE: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' };
-            const pLabel = { P0: 'קריטית (P0)', P1: 'גבוהה (P1)', P2: 'בינונית-גבוהה (P2)', FUTURE: 'עתידית' };
             document.getElementById('submissionsGrid').innerHTML = state.submissions.map(s => {
                 const diff = Math.ceil((new Date(s.date + 'T23:59:00') - new Date()) / 86400000);
                 return `
-                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col justify-between gap-3 ${s.done ? 'opacity-60' : ''}">
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2.5 ${s.done ? 'opacity-60' : ''}">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${pBadge[s.priority]}">${pLabel[s.priority]}</span>
-                                <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${s.done ? '✓ הוגש' : (diff >= 0 ? `עוד ${diff} ימים` : 'עבר')}</span>
+                            <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${fmtDateHe(s.date)} ${s.time}</span>
+                                <span class="text-slate-500">${s.done ? '✓ הוגש' : (diff >= 0 ? `עוד ${diff} ימים` : 'עבר')}</span>
                             </div>
-                            <h4 class="text-sm font-extrabold ${s.done ? 'line-through' : ''}">${escapeHtml(s.title)}</h4>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(s.lecturer)} • ${formatDateHe(s.date)} ${s.time}</p>
+                            <div class="text-sm font-extrabold ${s.done ? 'line-through' : ''}">${escapeHtml(s.title)}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(s.course)}</div>
+                            ${s.note ? `<div class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 mt-1.5">${escapeHtml(s.note)}</div>` : ''}
                         </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
-                            <button onclick="toggleSubmissionDone('${s.id}')" class="flex-1 text-xs font-bold py-1.5 rounded-lg ${s.done ? 'bg-slate-200 dark:bg-slate-700' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">${s.done ? 'בטל הגשה' : '✓ סמן הוגש'}</button>
-                            <button onclick="scheduleQuick('${escapeHtml(s.title)}', 'deadline')" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">שבץ</button>
-                            <button onclick="deleteSubmission('${s.id}')" class="text-xs px-2 py-1.5 rounded-lg text-rose-500 hover:bg-rose-50">🗑</button>
+                        <div class="flex gap-1.5 pt-2 border-t border-slate-200">
+                            <button onclick="toggleSub('${s.id}')" class="flex-1 text-xs font-bold py-1.5 rounded-lg ${s.done ? 'bg-slate-200' : 'bg-emerald-600 text-white'}">${s.done ? 'בטל' : '✓ הוגש'}</button>
+                            <button onclick="deleteSub('${s.id}')" class="text-xs px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50">🗑</button>
                         </div>
                     </div>
                 `;
             }).join('');
 
             document.getElementById('coursesCatchupGrid').innerHTML = state.courses.map(c => {
-                const nextLesson = c.lessons.find(l => !c.done.includes(l));
                 const pct = c.lessons.length ? Math.round((c.done.length / c.lessons.length) * 100) : 0;
+                const next = c.lessons.find(n => !c.done.includes(n));
                 return `
-                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/50 space-y-3">
-                        <div class="flex items-start justify-between gap-2">
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                        <div class="flex justify-between items-start">
                             <div>
                                 <h4 class="text-sm font-extrabold">${escapeHtml(c.name)}</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(c.lecturer)} • <strong>${c.done.length}/${c.lessons.length} הושלמו (${pct}%)</strong></p>
+                                <p class="text-xs text-slate-500">${escapeHtml(c.lecturer)} • ${c.done.length}/${c.lessons.length} (${pct}%)</p>
                             </div>
-                            <div class="flex gap-1">
-                                <button onclick="openCourseModal('${c.id}')" class="text-xs p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700">✎</button>
-                                <button onclick="deleteCourse('${c.id}')" class="text-xs p-1.5 rounded-lg text-rose-500 hover:bg-rose-50">🗑</button>
-                            </div>
+                            <button onclick="addLesson('${c.id}')" class="text-[11px] font-bold bg-white border border-slate-300 px-2 py-1 rounded-lg">+ הוסף שיעור</button>
                         </div>
-                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                             <div class="h-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
                         </div>
-                        ${c.note ? `<div class="text-[11px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800/60 px-2.5 py-1 rounded-lg">⚠️ ${escapeHtml(c.note)}</div>` : ''}
                         <div class="flex flex-wrap gap-1.5">
                             ${c.lessons.map(num => {
-                                const isDone = c.done.includes(num);
-                                return `<button onclick="toggleLesson('${c.id}', ${num})" class="chip-pop px-2.5 py-1 rounded-lg text-xs font-bold border transition ${isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-emerald-500'}">שיעור ${num} ${isDone ? '✓' : ''}</button>`;
+                                const d = c.done.includes(num);
+                                return `<button onclick="toggleLesson('${c.id}', ${num})" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${d ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white border-slate-300 text-slate-700 hover:border-emerald-500'}">שיעור ${num} ${d ? '✓' : ''}</button>`;
                             }).join('')}
                         </div>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            ${nextLesson !== undefined ? `<button onclick="scheduleQuick('השלמה: ${escapeHtml(c.name)} — שיעור ${nextLesson}', 'catchup')" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg">📅 שבץ את שיעור ${nextLesson} בלו״ז</button>` : '<span class="text-xs font-bold text-emerald-600">כל השיעורים הושלמו! 🎉</span>'}
-                            <button onclick="addLessonToCourse('${c.id}')" class="text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 rounded-lg">+ הוסף שיעור</button>
-                        </div>
+                        ${next !== undefined ? `<button onclick="quickSchedule('השלמה: ${escapeHtml(c.name)} - שיעור ${next}', 'catchup')" class="text-xs font-bold bg-indigo-600 text-white px-3 py-1.5 rounded-lg">📅 שבץ את שיעור ${next} בלו״ז</button>` : '<span class="text-xs font-bold text-emerald-600">כל השיעורים הושלמו! 🎉</span>'}
                     </div>
                 `;
             }).join('');
         }
-
-        function toggleSubmissionDone(id) {
-            const s = state.submissions.find(x => x.id === id);
-            if (s) { s.done = !s.done; saveState(); renderCatchup(); }
-        }
-        function deleteSubmission(id) {
-            state.submissions = state.submissions.filter(x => x.id !== id);
-            saveState(); renderCatchup(); toast('ההגשה הוסרה');
-        }
-        function openSubmissionModal() {
-            document.getElementById('subId').value = '';
-            document.getElementById('subTitle').value = '';
-            document.getElementById('subLecturer').value = '';
-            document.getElementById('subDate').value = '2027-01-15';
-            openModal('submissionModal');
-        }
+        function toggleSub(id) { const s = state.submissions.find(x => x.id === id); if (s) { s.done = !s.done; saveState(); renderCatchup(); } }
+        function deleteSub(id) { state.submissions = state.submissions.filter(x => x.id !== id); saveState(); renderCatchup(); showToast('הוסר'); }
+        function openSubmissionModal() { openModal('submissionModal'); }
         function saveSubmissionForm(e) {
             e.preventDefault();
             state.submissions.push({
                 id: 's_' + Date.now(),
                 title: document.getElementById('subTitle').value.trim(),
-                lecturer: document.getElementById('subLecturer').value.trim(),
+                course: document.getElementById('subCourse').value.trim(),
                 date: document.getElementById('subDate').value,
                 time: document.getElementById('subTime').value,
-                priority: document.getElementById('subPriority').value,
+                note: document.getElementById('subNote').value.trim(),
                 done: false
             });
-            saveState(); closeModal('submissionModal'); renderCatchup(); toast('ההגשה נוספה');
+            saveState(); closeModal('submissionModal'); renderCatchup(); showToast('ההגשה נוספה');
         }
-
-        function toggleLesson(cId, num) {
-            const c = state.courses.find(x => x.id === cId);
-            if (!c) return;
+        function toggleLesson(cid, num) {
+            const c = state.courses.find(x => x.id === cid); if (!c) return;
             if (c.done.includes(num)) c.done = c.done.filter(x => x !== num);
             else c.done.push(num);
             saveState(); renderCatchup();
         }
-        function addLessonToCourse(cId) {
-            const c = state.courses.find(x => x.id === cId);
-            if (!c) return;
-            const next = c.lessons.length ? Math.max(...c.lessons) + 1 : 1;
-            c.lessons.push(next);
-            saveState(); renderCatchup(); toast(`נוסף שיעור ${next}`);
+        function addLesson(cid) {
+            const c = state.courses.find(x => x.id === cid); if (!c) return;
+            c.lessons.push(c.lessons.length ? Math.max(...c.lessons) + 1 : 1);
+            saveState(); renderCatchup(); showToast('נוסף שיעור');
         }
-        function openCourseModal(id = null) {
-            if (id) {
-                const c = state.courses.find(x => x.id === id);
-                if (!c) return;
-                document.getElementById('crsId').value = c.id;
-                document.getElementById('crsName').value = c.name;
-                document.getElementById('crsLecturer').value = c.lecturer;
-                document.getElementById('crsLessons').value = c.lessons.join(',');
-                document.getElementById('crsNote').value = c.note || '';
-            } else {
-                document.getElementById('crsId').value = '';
-                document.getElementById('crsName').value = '';
-                document.getElementById('crsLecturer').value = '';
-                document.getElementById('crsLessons').value = '1,2,3';
-                document.getElementById('crsNote').value = '';
-            }
-            openModal('courseModal');
-        }
-        function saveCourseForm(e) {
-            e.preventDefault();
-            const id = document.getElementById('crsId').value;
-            const lessons = document.getElementById('crsLessons').value.split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n));
-            const payload = {
-                name: document.getElementById('crsName').value.trim(),
-                lecturer: document.getElementById('crsLecturer').value.trim(),
-                lessons: [...new Set(lessons)].sort((a,b) => a-b),
-                note: document.getElementById('crsNote').value.trim()
-            };
-            if (id) {
-                const c = state.courses.find(x => x.id === id);
-                if (c) { Object.assign(c, payload); c.done = c.done.filter(n => payload.lessons.includes(n)); }
-            } else {
-                state.courses.push({ id: 'c_' + Date.now(), ...payload, done: [] });
-            }
-            saveState(); closeModal('courseModal'); renderCatchup(); toast('הקורס נשמר');
-        }
-        function deleteCourse(id) {
-            state.courses = state.courses.filter(x => x.id !== id);
-            saveState(); renderCatchup(); toast('הקורס נמחק');
-        }
-
-        function scheduleQuick(title, category) {
+        function quickSchedule(title, category) {
             openEventModal(null, WEEKS[activeWeekIdx].start);
             document.getElementById('evTitle').value = title;
             document.getElementById('evCategory').value = category;
         }
 
-        // TAB 3: Task Bank
+        // ---- TAB 3: Task Bank ----
         function renderTaskBank() {
-            const q = document.getElementById('taskBankSearch').value.trim().toLowerCase();
-            const f = document.getElementById('taskBankFilter').value;
-            let list = [...state.taskBank];
-            if (f !== 'all') list = list.filter(t => t.category === f);
-            if (q) list = list.filter(t => t.title.toLowerCase().includes(q));
-            document.getElementById('taskBankList').innerHTML = list.map(t => {
-                const st = CAT_STYLES[t.category] || CAT_STYLES.home;
-                return `
-                    <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col justify-between gap-2.5 ${t.done ? 'opacity-60' : ''}">
-                        <label class="flex items-start gap-2.5 cursor-pointer">
-                            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskBank('${t.id}')" class="mt-1 w-4 h-4 accent-indigo-600">
-                            <div>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${st.badge}">${st.icon} ${st.label}</span>
-                                <div class="text-sm font-bold mt-1 ${t.done ? 'line-through' : ''}">${escapeHtml(t.title)}</div>
-                            </div>
-                        </label>
-                        <div class="flex gap-1.5 pt-2 border-t border-slate-200/70 dark:border-slate-700">
-                            <button onclick="scheduleQuick('${escapeHtml(t.title)}', '${t.category}')" class="flex-1 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white py-1.5 rounded-lg">📅 שבץ בלו״ז השבועי</button>
-                            <button onclick="deleteTaskBank('${t.id}')" class="text-xs px-2.5 py-1.5 rounded-lg text-rose-500 hover:bg-rose-50">🗑</button>
+            const q = document.getElementById('tbSearch').value.trim().toLowerCase();
+            const f = document.getElementById('tbFilterCat').value;
+            let list = state.taskBank.filter(t => (f === 'all' || t.category === f) && (!q || t.title.toLowerCase().includes(q)));
+            const pLabels = { high: 'גבוהה', medium: 'בינונית', low: 'נמוכה' };
+            const pColors = { high: 'bg-rose-100 text-rose-800', medium: 'bg-amber-100 text-amber-800', low: 'bg-emerald-100 text-emerald-800' };
+            document.getElementById('taskBankList').innerHTML = list.map(t => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2.5 ${t.done ? 'opacity-60' : ''}">
+                    <label class="flex items-start gap-2.5 cursor-pointer">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTB('${t.id}')" class="mt-1 w-4 h-4 accent-indigo-600">
+                        <div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${pColors[t.priority] || pColors.medium}">עדיפות ${pLabels[t.priority] || 'בינונית'}</span>
+                            <div class="text-sm font-bold mt-1 ${t.done ? 'line-through' : ''}">${escapeHtml(t.title)}</div>
                         </div>
+                    </label>
+                    <div class="flex gap-1.5 pt-2 border-t border-slate-200">
+                        <button onclick="quickSchedule('${escapeHtml(t.title)}', '${t.category === 'errands' ? 'home' : t.category}')" class="flex-1 text-xs font-bold bg-indigo-600 text-white py-1.5 rounded-lg">📅 שבץ בלו״ז</button>
+                        <button onclick="deleteTB('${t.id}')" class="text-xs px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50">🗑</button>
                     </div>
-                `;
-            }).join('') || '<div class="col-span-full text-center text-xs text-slate-400 py-8">אין משימות תואמות</div>';
+                </div>
+            `).join('') || '<div class="col-span-full text-center text-xs text-slate-400 py-8">אין משימות תואמות</div>';
         }
-        function toggleTaskBank(id) {
-            const t = state.taskBank.find(x => x.id === id);
-            if (t) { t.done = !t.done; saveState(); renderTaskBank(); }
-        }
-        function deleteTaskBank(id) {
-            state.taskBank = state.taskBank.filter(x => x.id !== id);
-            saveState(); renderTaskBank(); toast('נמחק מבנק המשימות');
-        }
-        function openTaskBankModal() {
-            document.getElementById('tbTitle').value = '';
-            openModal('taskBankModal');
-        }
+        function toggleTB(id) { const t = state.taskBank.find(x => x.id === id); if (t) { t.done = !t.done; saveState(); renderTaskBank(); } }
+        function deleteTB(id) { state.taskBank = state.taskBank.filter(x => x.id !== id); saveState(); renderTaskBank(); showToast('המשימה הוסרה'); }
+        function openTaskBankModal() { document.getElementById('tbTitle').value = ''; openModal('taskBankModal'); }
         function saveTaskBankForm(e) {
             e.preventDefault();
-            state.taskBank.push({ id: 'tb_' + Date.now(), title: document.getElementById('tbTitle').value.trim(), category: document.getElementById('tbCategory').value, done: false });
-            saveState(); closeModal('taskBankModal'); renderTaskBank(); toast('נוסף לבנק המשימות');
+            state.taskBank.push({
+                id: 'tb_' + Date.now(),
+                title: document.getElementById('tbTitle').value.trim(),
+                category: document.getElementById('tbCat').value,
+                priority: document.getElementById('tbPrio').value,
+                done: false
+            });
+            saveState(); closeModal('taskBankModal'); renderTaskBank(); showToast('המשימה נוספה');
         }
 
-        // TAB 4: Evening Prep
-        function jumpToPrep(dateStr) {
-            document.getElementById('prepDateInput').value = dateStr;
-            switchTab('prep');
-        }
-        function getPrepData(dt) {
-            if (!state.prepByDate[dt]) state.prepByDate[dt] = { checked: [], mustDo: '', notes: '' };
-            return state.prepByDate[dt];
-        }
+        // ---- TAB 4: Evening Prep ----
         function renderPrep() {
-            const dt = document.getElementById('prepDateInput').value || '2026-12-27';
-            const dayEvents = state.events.filter(e => e.date === dt && !e.cancelled).sort((a,b) => a.start.localeCompare(b.start));
-            const frontal = dayEvents.find(e => (e.location || '').includes('בניין') || (e.location || '').includes('כיתה'));
+            const dt = document.getElementById('prepDateInput').value;
+            const evs = state.events.filter(e => e.date === dt && !e.cancelled).sort((a,b) => a.start.localeCompare(b.start));
+            const frontal = evs.find(e => /353|462|511|כיתה|בניין/.test(e.location || ''));
+            const deadline = evs.find(e => e.category === 'deadline');
 
             document.getElementById('prepSnapshotCard').innerHTML = `
-                <h3 class="text-base font-extrabold">תמונת מצב למחר (${formatDateHe(dt)})</h3>
-                ${frontal ? `<div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-xs font-bold">⚠️ יש שיעור פרונטלי מחר: ${escapeHtml(frontal.title)} (${escapeHtml(frontal.location)})</div>` : ''}
+                <h3 class="text-sm font-extrabold">תמונת מצב ליום ${fmtDateHe(dt)}</h3>
+                ${frontal ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">🏫 שיעור פרונטלי/היברידי מחר: ${escapeHtml(frontal.title)} (${escapeHtml(frontal.location)})</div>` : ''}
+                ${deadline ? `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-bold">🔴 דדליין מחר: ${escapeHtml(deadline.title)}</div>` : ''}
                 <div class="space-y-1.5 text-xs">
-                    ${dayEvents.map(ev => `<div class="flex justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70"><span class="font-bold truncate">${escapeHtml(ev.title)}</span><span class="font-mono shrink-0 text-slate-500">${ev.start}</span></div>`).join('') || '<div class="text-slate-400">אין אירועים מתוכננים לתאריך זה.</div>'}
+                    ${evs.map(e => `<div class="flex justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="font-bold truncate">${escapeHtml(e.title)}</span><span class="font-mono text-slate-500 shrink-0">${e.start}</span></div>`).join('') || '<div class="text-slate-400">אין אירועים ליום זה</div>'}
                 </div>
             `;
 
-            const pData = getPrepData(dt);
-            document.getElementById('prepMustDo').value = pData.mustDo || '';
-            document.getElementById('prepOpenNotes').value = pData.notes || '';
-
-            document.getElementById('prepChecklistContainer').innerHTML = state.prepItems.map((text, idx) => {
-                const isDone = pData.checked.includes(idx);
+            document.getElementById('prepNoteInput').value = state.prepNote || '';
+            document.getElementById('prepChecklistContainer').innerHTML = state.prepItems.map((txt, idx) => {
+                const ck = (state.prepChecked || []).includes(idx);
                 return `
-                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
                         <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="togglePrepCheck(${idx})" class="w-4 h-4 accent-emerald-600">
-                            <span class="text-xs sm:text-sm ${isDone ? 'line-through opacity-55' : ''}">${escapeHtml(text)}</span>
+                            <input type="checkbox" ${ck ? 'checked' : ''} onchange="togglePrepCheck(${idx})" class="w-4 h-4 accent-emerald-600">
+                            <span class="text-sm ${ck ? 'line-through opacity-55' : ''}">${escapeHtml(txt)}</span>
                         </label>
-                        <button onclick="deletePrepItem(${idx})" class="text-slate-400 hover:text-rose-500 text-xs px-1.5">✕</button>
+                        <button onclick="deletePrepItem(${idx})" class="text-slate-400 hover:text-rose-500 text-xs px-1">✕</button>
                     </div>
                 `;
             }).join('');
         }
         function togglePrepCheck(idx) {
-            const dt = document.getElementById('prepDateInput').value;
-            const p = getPrepData(dt);
-            if (p.checked.includes(idx)) p.checked = p.checked.filter(x => x !== idx);
-            else p.checked.push(idx);
+            if (!state.prepChecked) state.prepChecked = [];
+            if (state.prepChecked.includes(idx)) state.prepChecked = state.prepChecked.filter(x => x !== idx);
+            else state.prepChecked.push(idx);
             saveState(); renderPrep();
         }
-        function resetPrepChecksForDate() {
-            const dt = document.getElementById('prepDateInput').value;
-            getPrepData(dt).checked = [];
-            saveState(); renderPrep(); toast('הסימונים אופסו');
-        }
-        function addPrepItem() {
-            const inp = document.getElementById('newPrepItemText');
+        function resetPrepChecklist() { state.prepChecked = []; saveState(); renderPrep(); showToast('הצ׳קליסט אופס למחר'); }
+        function addPrepChecklistItem() {
+            const inp = document.getElementById('newPrepItemInput');
             if (!inp.value.trim()) return;
-            state.prepItems.push(inp.value.trim());
-            inp.value = '';
+            state.prepItems.push(inp.value.trim()); inp.value = '';
             saveState(); renderPrep();
         }
-        function deletePrepItem(idx) {
-            state.prepItems.splice(idx, 1);
-            saveState(); renderPrep();
-        }
-        function savePrepNotes() {
-            const dt = document.getElementById('prepDateInput').value;
-            const p = getPrepData(dt);
-            p.mustDo = document.getElementById('prepMustDo').value;
-            p.notes = document.getElementById('prepOpenNotes').value;
-            saveState();
-        }
+        function deletePrepItem(idx) { state.prepItems.splice(idx, 1); state.prepChecked = []; saveState(); renderPrep(); }
+        function savePrepNote() { state.prepNote = document.getElementById('prepNoteInput').value; saveState(); }
 
-        // TAB 5: Exams
+        // ---- TAB 5: Exams ----
         function renderExams() {
-            const sorted = [...state.exams].sort((a,b) => (a.date + a.start).localeCompare(b.date + b.start));
-            const badges = {
-                exam: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
-                marathon: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200',
-                group: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'
+            const typeBadge = {
+                exam: 'bg-rose-100 text-rose-800',
+                marathon: 'bg-indigo-100 text-indigo-800',
+                deadline: 'bg-amber-100 text-amber-800'
             };
-            const labels = { exam: '📝 מבחן', marathon: '🏃 מרתון', group: '👥 עבודה קבוצתית' };
-            document.getElementById('examsList').innerHTML = sorted.map(ex => {
-                const isConflict = ex.date === '2027-02-01';
+            const typeLabel = { exam: '📝 בחינה', marathon: '🏃 מרתון', deadline: '🔴 הגשה' };
+            document.getElementById('examsList').innerHTML = state.exams.map(ex => {
+                const diff = Math.ceil((new Date(ex.date + 'T16:00:00') - new Date()) / 86400000);
                 return `
-                    <div class="p-3.5 rounded-2xl border ${isConflict ? 'border-rose-400 bg-rose-50/70 dark:bg-rose-950/30' : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50'} flex flex-wrap items-center justify-between gap-2">
+                    <div class="p-3.5 rounded-2xl border ${ex.conflict ? 'border-2 border-rose-400 bg-rose-50' : 'border-slate-200 bg-slate-50'} flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <div class="flex items-center gap-2 mb-0.5">
-                                <span class="font-mono text-xs font-bold">${formatDateHe(ex.date)} • ${ex.start}–${ex.end}</span>
-                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badges[ex.type] || badges.exam}">${labels[ex.type] || labels.exam}</span>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="font-mono text-xs font-bold">${fmtDateHe(ex.date)} • ${ex.time}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${typeBadge[ex.type] || typeBadge.exam}">${typeLabel[ex.type] || ''}</span>
+                                ${ex.conflict ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">התנגשות!</span>' : ''}
                             </div>
                             <div class="text-sm font-extrabold">${escapeHtml(ex.title)}</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400">📍 ${escapeHtml(ex.location)}</div>
                         </div>
-                        <button onclick="deleteExam('${ex.id}')" class="text-xs text-rose-500 hover:bg-rose-50 p-2 rounded-lg">🗑</button>
+                        <span class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-full">${diff >= 0 ? `עוד ${diff} ימים` : 'עבר'}</span>
                     </div>
                 `;
             }).join('');
         }
-        function openExamModal() { openModal('examModal'); }
-        function saveExamForm(e) {
-            e.preventDefault();
-            state.exams.push({
-                id: 'ex_' + Date.now(),
-                title: document.getElementById('exTitle').value.trim(),
-                type: document.getElementById('exType').value,
-                date: document.getElementById('exDate').value,
-                start: document.getElementById('exStart').value,
-                end: document.getElementById('exEnd').value,
-                location: document.getElementById('exLocation').value.trim()
-            });
-            saveState(); closeModal('examModal'); renderExams(); toast('נוסף ללוח המבחנים');
-        }
-        function deleteExam(id) {
-            state.exams = state.exams.filter(x => x.id !== id);
-            saveState(); renderExams();
-        }
 
-        // Data Export / Import / ICS Parser / Reset
-        function openDataModal() { document.getElementById('resetConfirmBox').classList.add('hidden'); openModal('dataModal'); }
-        function exportJSON() {
+        // ---- Settings & Backup ----
+        function openSettingsModal() {
+            document.getElementById('resetConfirmBox').classList.add('hidden');
+            document.getElementById('pinChangeMsg').textContent = '';
+            openModal('settingsModal');
+        }
+        function exportBackupJSON() {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = 'lior_weekly_planner_v2_backup.json'; a.click();
-            URL.revokeObjectURL(url); toast('גיבוי JSON ירד');
+            a.href = url; a.download = 'lior_weekly_planner_backup.json'; a.click();
+            URL.revokeObjectURL(url); showToast('גיבוי JSON ירד בהצלחה');
         }
-        function importJSON(e) {
+        function importBackupJSON(e) {
             const f = e.target.files[0]; if (!f) return;
             const r = new FileReader();
             r.onload = ev => {
                 try {
                     const p = JSON.parse(ev.target.result);
-                    if (p.events && p.submissions && p.courses) {
-                        state = p; saveState(); switchTab('schedule'); closeModal('dataModal'); toast('הגיבוי שוחזר בהצלחה!');
-                    }
-                } catch { toast('קובץ לא תקין'); }
+                    if (p.events && p.courses) {
+                        state = p; saveState(); renderAll(); closeModal('settingsModal'); showToast('הגיבוי שוחזר בהצלחה!');
+                    } else { showToast('פורמט קובץ לא תקין'); }
+                } catch { showToast('שגיאה בקריאת הקובץ'); }
             };
             r.readAsText(f);
         }
-        function importICSFile(e) {
-            const f = e.target.files[0]; if (!f) return;
-            const r = new FileReader();
-            r.onload = ev => {
-                const text = ev.target.result;
-                const blocks = text.split('BEGIN:VEVENT').slice(1);
-                let added = 0;
-                blocks.forEach(b => {
-                    const sum = (b.match(/SUMMARY:(.+)/) || [])[1]?.trim();
-                    const dtS = (b.match(/DTSTART[^:]*:(\d{8})T(\d{4})/) || []);
-                    const dtE = (b.match(/DTEND[^:]*:(\d{8})T(\d{4})/) || []);
-                    if (sum && dtS[1] && dtE[1]) {
-                        const date = `${dtS[1].slice(0,4)}-${dtS[1].slice(4,6)}-${dtS[1].slice(6,8)}`;
-                        const start = `${dtS[2].slice(0,2)}:${dtS[2].slice(2,4)}`;
-                        const end = `${dtE[2].slice(0,2)}:${dtE[2].slice(2,4)}`;
-                        if (!state.events.some(x => x.date === date && x.start === start && x.title === sum)) {
-                            state.events.push({ id: 'ics_' + Date.now() + '_' + added, date, start, end, category: 'live', title: sum, location: 'מיובא מ-ICS', notes: '', done: false });
-                            added++;
-                        }
-                    }
-                });
-                saveState(); renderSchedule(); toast(`יובאו ${added} אירועים חדשים מקובץ ICS`);
-            };
-            r.readAsText(f);
-        }
-        function confirmReset() {
+        function confirmResetDefaults() {
             state = getDefaultState();
-            saveState(); closeModal('dataModal'); switchTab('schedule'); toast('האפליקציה אופסה לברירת המחדל');
+            saveState(); renderAll(); closeModal('settingsModal'); showToast('הנתונים אופסו לברירת המחדל');
         }
 
-        // Init
-        initTheme();
-        document.getElementById('prepDateInput').value = '2026-12-27';
-        updateHeaderStats();
-        switchTab('schedule');
+        function renderAll() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            if (!document.getElementById('prepDateInput').value) {
+                document.getElementById('prepDateInput').value = tomorrow.toISOString().slice(0, 10);
+            }
+            switchTab('schedule');
+        }
+
+        // ---- Boot ----
+        (function boot() {
+            const isUnlocked = localStorage.getItem(UNLOCK_KEY) === '1' || sessionStorage.getItem(UNLOCK_KEY) === '1';
+            if (isUnlocked) unlockAppUI();
+        })();
     </script>
 </body>
 </html>
